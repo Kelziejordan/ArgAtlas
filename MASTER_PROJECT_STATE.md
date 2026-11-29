@@ -1,7 +1,7 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-11-26
+Last Updated: 2026-11-29
 
 ## Identity
 
@@ -19,7 +19,7 @@ Knowledge Vault is the intended canonical knowledge substrate.
 The Multi-LLM Orchestrator is now infrastructure within the ecosystem, not the destination.
 VTM/CSRE, 7S/ARRE, Experience, DigitalHands, and application branches remain governed expansion boundaries and must be advanced only when evidence justifies them.
 
-ARG Functional v1 persistence integration is now CI-verified in draft PR #143. This is a bounded implementation slice within G2; it does not close G2 or the full canonical lifecycle.
+ARG Functional v1 persistence is implemented and its corrected-head test steps passed at the inspected boundaries, but the complete exact-head workflows are not CI-verified: Proof Spine and Orchestration failed at final artifact upload because GitHub Actions storage quota is exhausted. Recovery/resume acceptance remains NOT PROVEN. See `docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md`. This remains a bounded G2 deliverable and does not close G2 or the full canonical lifecycle.
 
 ## Current benchmark state
 
@@ -107,6 +107,9 @@ H-094 is not the current engineering gate unless evidence shows that it blocks t
 The G1-G10 completion register and the 2026-11-24 operating/PR reconciliation addendum remain the controlling records for G2. ARG Functional v1 persistence integration is a bounded G2 deliverable that is now CI-verified.
 
 Current evidence checkpoint:
+`docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md`
+
+Historical checkpoint (preserved):
 `docs/PROJECT_STATE_2026-11-26.md`
 
 Canonical Arg main baseline:
@@ -115,13 +118,13 @@ Canonical Arg main baseline:
 Working branch:
 `work/arg-functional-v1-persistence-001`
 
-Exact CI-verified head:
-`41a8989ca87ad1bcce770ac90d473e9ccd4847ab`
+Corrected PR #143 head:
+`d2ef5db68b071efad52015407a4aa9bb3176ec60`
 
 Draft PR:
 https://github.com/Kelziejordan/Arg/pull/143
 
-All four exact-head CI workflows passed, including PostgreSQL TCS/Vault integration, fresh-process recovery, exactly-once observation identity, Companion UI E2E, replay rejection, and file-backed regressions. ArgCore 008 and both accepted architectures remain frozen. No production migration, deployment, or protected merge occurred.
+At the corrected head, B1 Denial Boundary and Memory Lifecycle workflows passed. Proof Spine and Orchestration test steps (including PostgreSQL TCS/Vault, Companion, browser/fresh-process, governance, and ArgCore 008 R8 checks) passed, but the workflows failed at artifact upload because GitHub Actions storage quota was exhausted. The exact-head test outputs are inspected, but the workflow set is not green and exact-head artifacts were not retained. Dependency-aware resume, execution-bound recovery admission, and persisted human-approval wait/resume remain NOT PROVEN. ArgCore 008 and both accepted architectures remain frozen. No production migration, deployment, or protected merge occurred.
 
 PR #143 remains draft and unmerged pending review and explicit operator authorization. CI verification is not production proof. G2 remains active until its full register is satisfied.
 
