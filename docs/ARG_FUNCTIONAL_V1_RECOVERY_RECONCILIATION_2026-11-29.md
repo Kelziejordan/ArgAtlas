@@ -92,6 +92,30 @@ Future workflow changes should use bounded artifact contents and appropriate ret
 - **PR #142** is the separate Personal Operator candidate, still draft/unmerged. It is not the PR #143 implementation target. Its historical boundary concerning Preview automation remains frozen; do not reopen Vercel or production deployment work.
 - **PR #125** is the TCS service-role permission gate. It records an unresolved runtime-role mapping and an outdated base. It is relevant to a later production-storage/least-privilege gate, but its production role proof is not established by disposable PostgreSQL CI in PR #143.
 
+## 5A. Branch-lineage comparison against current ARG main
+
+Compared each open branch head directly with current ARG main `9158fdec5f7cad33727b443dcb110ed958b8ab6f` on 2026-11-29:
+
+| PR | Ahead | Behind | Git comparison | Reconciliation implication |
+|---|---:|---:|---|---|
+| #114 | 10 | 42 | DIVERGED | Stale recovery branch; overlaps #143 in `src/orchestration/orchestrator.js`. Do not merge as-is. |
+| #115 | 4 | 42 | DIVERGED | Stale, isolated discovery module; not on current persistence critical path. |
+| #119 | 6 | 39 | DIVERGED | Stale Vault collision-safety change; overlaps current lifecycle tests and must be compared before disposition. |
+| #120 | 33 | 39 | DIVERGED | Stacked on #119; includes Vault recovery/scoring and memory workflow changes. Do not merge independently. |
+| #121 | 37 | 39 | DIVERGED | Stacked on #120; includes the same inherited changed-file set plus evidence retention. Do not merge independently. |
+| #125 | 12 | 7 | DIVERGED | Stale TCS service-role migration/workflow gate; relevant to later production-role verification, not established by disposable CI. |
+| #138 | 15 | 3 | DIVERGED | Screenshot-run authority-continuity branch; update against current main and rerun before disposition. |
+| #142 | 25 | 0 | AHEAD | Separate operator candidate; not the #143 implementation target or prerequisite. |
+| #143 | 83 | 0 | AHEAD | Current Functional v1 implementation branch; preserve as active delivery lane. |
+
+Important changed-file overlaps:
+- #114 and #143 both change `src/orchestration/orchestrator.js`. PR #114 additionally changes `src/orchestration/execution-core.js`, `src/orchestration/execution-identity.js`, and `src/tcs/trace-chronicle.js`; these identity/recovery-admission pieces are not in #143's current changed-file list.
+- #119 changes `src/memory/knowledge-vault.js` and `tests/arglearn-memory-lifecycle.mjs`; #143 changes `tests/arglearn-memory-lifecycle.mjs` and adds the PostgreSQL Vault implementation.
+- #120/#121 are stacked and modify `.github/workflows/memory-lifecycle.yml`, `package.json`, `src/memory/knowledge-vault.js`, `tests/arglearn-memory-lifecycle.mjs`, and additional scoring/recovery/evaluation files. These require an explicit file-level inclusion/supersession decision against #143.
+- PR #125 changes the orchestration workflow and adds `20261017020000_tcs_service_role_grants.sql`; the runtime-role mapping remains unverified.
+
+Ahead/behind counts are commit-graph facts relative to current main, not proof of content completeness or mergeability. For stacked PRs #120/#121, the ahead count includes inherited chain commits. Preserve the dependency order and do not merge stale/diverged branches directly.
+
 ## 6. Exact-head diagnostic limitations
 
 The corrected PR #143 orchestration diagnostics explicitly report:
