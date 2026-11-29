@@ -4,11 +4,11 @@ ArgAtlas is the engineering continuity, provenance, canonical lifecycle, and arc
 
 It preserves what is known, what is evidenced, what remains uncertain, and what must be proven before an implementation or claim is promoted.
 
-## Current project state — 2026-11-26
+## Current project state — 2026-11-29
 
 The current operating and PR reconciliation record is [ARG Operating and PR Reconciliation Addendum — 2026-11-24](./docs/operations/ARG_Operating_and_PR_Reconciliation_Addendum_2026-11-24.md).
 
-The latest cross-repository engineering checkpoint is [PROJECT_STATE_2026-11-26.md](./docs/PROJECT_STATE_2026-11-26.md). It records ARG Functional v1 persistence integration, exact branch/commit, acceptance matrix, and exact-head CI evidence.
+The latest cross-repository engineering checkpoint is [ARG Functional v1 — Evidence and Recovery Reconciliation — 2026-11-29](./docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md). It records the corrected PR #143 head, exact-head workflow outcomes, artifact-storage blockage, historical PR dependencies, and unproven recovery/resume boundaries. The [2026-11-26 persistence checkpoint](./docs/PROJECT_STATE_2026-11-26.md) is preserved as historical evidence and is not rewritten.
 
 The canonical operational records are:
 - [G1-G10 minimum operational completion gates](./docs/operations/ARG_Minimum_Operational_Completion_Gates_2026-11-16.csv)
