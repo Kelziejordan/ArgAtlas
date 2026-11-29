@@ -1,7 +1,7 @@
 # ArgAtlas Project State
 
-Date: 2026-11-26
-Status: CURRENT — ARG FUNCTIONAL V1 PERSISTENCE CI-VERIFIED / G2 ACTIVE
+Date: 2026-11-29
+Status: CURRENT — ARG FUNCTIONAL V1 IN PROGRESS / EXACT-HEAD WORKFLOW UPLOAD BLOCKED / G2 ACTIVE
 
 ## Current project position
 
@@ -104,8 +104,8 @@ Current Arg main head as reconciled on 2026-11-26:
 Current Arg Functional v1 working branch:
 work/arg-functional-v1-persistence-001
 
-Exact CI-verified branch head:
-41a8989ca87ad1bcce770ac90d473e9ccd4847ab
+Corrected PR #143 branch head:
+d2ef5db68b071efad52015407a4aa9bb3176ec60
 
 Draft PR:
 https://github.com/Kelziejordan/Arg/pull/143
@@ -125,13 +125,15 @@ ArgCore 008 remains frozen. Any future ArgCore contract upgrade is a separate ex
 
 Status: IMPLEMENTED / TESTED / CI-VERIFIED / NOT MERGED / NOT DEPLOYED
 
-The current checkpoint is `docs/PROJECT_STATE_2026-11-26.md`. PR #143 adds the PostgreSQL Knowledge Vault journal beside PostgreSQL TCS, a shared asynchronous persistence factory, awaited ArgLearn interfaces, Companion completion capture, and restart reconciliation from authoritative TCS records.
+The current checkpoint is `docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md`. The historical `docs/PROJECT_STATE_2026-11-26.md` remains unchanged. PR #143 adds the PostgreSQL Knowledge Vault journal beside PostgreSQL TCS, a shared asynchronous persistence factory, awaited ArgLearn interfaces, Companion completion capture, and restart reconciliation from authoritative TCS records.
 
-Exact-head CI passed all four workflows at `41a8989ca87ad1bcce770ac90d473e9ccd4847ab`:
-- Arg Orchestration CI — success, including PostgreSQL TCS integration.
-- ArgOS Memory Lifecycle — success.
-- ArgOS Proof Spine — success.
-- Arg B1 Denial Boundary — success.
+Exact-head workflow status at corrected head `d2ef5db68b071efad52015407a4aa9bb3176ec60`:
+- Arg B1 Denial Boundary — SUCCESS: [run 46260443907](https://github.com/Kelziejordan/Arg/actions/runs/46260443907).
+- ArgOS Memory Lifecycle — SUCCESS: [run 46260443984](https://github.com/Kelziejordan/Arg/actions/runs/46260443984).
+- ArgOS Proof Spine — workflow FAILURE at artifact upload: [run 46260443942](https://github.com/Kelziejordan/Arg/actions/runs/46260443942). Proof execution and ArgCore 008 R8 consumption passed.
+- Arg Orchestration CI — workflow FAILURE at artifact upload: [run 46260443874](https://github.com/Kelziejordan/Arg/actions/runs/46260443874). Orchestration and PostgreSQL acceptance test steps passed.
+
+The upload error is `Artifact storage quota has been hit`. No exact-head artifact was retained. Passing test steps do not convert a failed workflow into CI-VERIFIED.
 
 The PostgreSQL acceptance run verified TCS claims/transitions/concurrency/fresh-process recovery, Vault hash-chain integrity, exactly-once observation identity, concurrent idempotency, Companion bootstrap, real Companion browser execution, replay rejection, and fail-closed storage. Existing file-backed regressions also passed.
 
