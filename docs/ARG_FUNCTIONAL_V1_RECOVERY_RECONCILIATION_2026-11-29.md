@@ -66,7 +66,12 @@ For the previous PR #143 head `41a8989...`, the inspected retained artifacts wer
 - Companion PostgreSQL evidence: 214,096 bytes.
 - Digital Hands evidence: 49,571 bytes.
 
-The inspected corrected-head runs and PR #138 screenshot runs currently expose no retained artifacts. These inspected artifacts do not account for the exhausted quota. The actual storage consumer remains UNIDENTIFIED and may include other workflow artifacts or GitHub Packages within the shared allowance.
+The inspected corrected-head runs and PR #138 screenshot runs currently expose no retained artifacts. Additional retained artifacts inspected:
+- PR #121 Memory Lifecycle run `38501410385`: `argos-learning-effectiveness-38501410385-1`, 6,896 bytes, 90-day retention, expires 2027-01-12.
+- PR #140 Orchestration run `42208234598`: Companion PostgreSQL evidence 326,381 bytes and Digital Hands evidence 49,571 bytes, expires 2026-12-06.
+- Prior PR #143 head artifacts listed above: 264,917 bytes combined, with 30-day retention for the two orchestration artifacts and the Proof Spine artifact expiring 2027-02-25.
+
+The total across these specifically inspected retained artifacts is 647,765 bytes (about 0.62 MiB). This is far below even the 500 MB Free-plan allowance and therefore does not explain the exhausted quota. This is a partial inventory, not an account-wide total. The actual storage consumer remains UNIDENTIFIED and may include other workflow artifacts in other repositories or GitHub Packages within the shared allowance.
 
 Do not purchase additional usage or delete evidence until the account-level billing/storage view and retained-artifact inventory have been reconciled. Preserve accepted evidence. Remove only artifacts proven obsolete/superseded and no longer required, after recording their identifiers and provenance. GitHub's storage usage may take 6–12 hours to recalculate after deletion.
 
