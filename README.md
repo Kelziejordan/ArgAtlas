@@ -45,3 +45,6 @@ The [repository role declaration](./REPOSITORY_ROLE_DECLARATION.md) defines ArgA
 
 
 Latest engineering update (2026-12-01): the append-only [ARG Functional v1 recovery reconciliation checkpoint](./docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md) now records the timeout retry safeguard, regression cases, and production runtime-role permission requirements. Exact-head CI was pending at the time of the update; PR #143 remains draft/unmerged and no production change was made.
+
+
+**2026-12-01 verification update:** ARG PR #143 head `2a6bd2fdddcd2d07d01f2fc6d62661124146949c` passed all four exact-head workflows, including PostgreSQL integration and the provider execution-core retry regression. Companion PostgreSQL, Digital Hands, and Proof Spine artifacts were retained. Production role permissions and TRUNCATE protection remain unverified and unchanged; PR #143 remains draft/unmerged. See section 10 of the [recovery reconciliation checkpoint](./docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md).
