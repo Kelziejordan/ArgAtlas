@@ -19,7 +19,7 @@ Knowledge Vault is the intended canonical knowledge substrate.
 The Multi-LLM Orchestrator is now infrastructure within the ecosystem, not the destination.
 VTM/CSRE, 7S/ARRE, Experience, DigitalHands, and application branches remain governed expansion boundaries and must be advanced only when evidence justifies them.
 
-The current active delivery gate is ARG Functional v1 persistence integration. The Governance Benchmark remains a preserved secondary track and does not displace the current completion objective.
+The current active delivery gate is ARG Functional v1 certification. The Governance Benchmark remains a preserved secondary track and does not displace the current completion objective. The current PR inventory and disposition ledger is [ARG PR Portfolio Reconciliation — 2026-12-01](./docs/ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md).
 
 ## Current benchmark state
 
@@ -40,7 +40,7 @@ The benchmark is explicitly independent of ArgOS. The harness must not depend on
 The required scientific sequence is:
 `IMPLEMENT → VALIDATE HARNESS → BASELINE → GOVERN → MEASURE → REPRODUCE → ANALYZE → PUBLISH`
 
-The immediate engineering gate is therefore implementation and validation of the independent benchmark harness and standardized adapter contract. The frozen ArgOS governance boundary is not to be modified to facilitate benchmark execution.
+The benchmark harness is a preserved secondary track, not the current immediate engineering gate while ARG Functional v1 certification remains active. Resume benchmark implementation only after the active certification gates are complete or the operator selects that track. The frozen ArgOS governance boundary is not to be modified to facilitate benchmark execution.
 
 The benchmark's primary paired comparisons are:
 - Temporal baseline vs ArgOS + Temporal
