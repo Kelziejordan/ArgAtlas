@@ -6,9 +6,9 @@ It preserves what is known, what is evidenced, what remains uncertain, and what 
 
 ## Current project state
 
-The current cross-repository checkpoint is [PROJECT_STATE_2026-11-26.md](./docs/PROJECT_STATE_2026-11-26.md). It records the reconciled Arg main baseline, the exact ARG Functional v1 branch/commit, acceptance matrix, and exact-head CI evidence. Earlier checkpoints remain immutable historical records.
+The current cross-repository checkpoint is [current PROJECT_STATE.md](./PROJECT_STATE.md). It records the reconciled Arg main baseline, the exact ARG Functional v1 branch/commit, acceptance matrix, and exact-head CI evidence. Earlier checkpoints remain immutable historical records.
 
-The active implementation is [ARG Functional v1 draft PR #143](https://github.com/Kelziejordan/Arg/pull/143). The 2026-11-09 PR #140 continuity addendum remains historical and is not the current implementation target.
+The active implementation is [ARG Functional v1 draft PR #143](https://github.com/Kelziejordan/Arg/pull/143). The current open-PR inventory and dispositions are recorded in [ARG PR Portfolio Reconciliation — 2026-12-01](./docs/ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md). The 2026-11-09 PR #140 continuity addendum remains historical and is not the current implementation target.
 
 Current executable Arg dependency: `@kelziejordan/argcore@1.0.0-argcore-008`. ArgCore 008 and both accepted architectures remain frozen.
 
