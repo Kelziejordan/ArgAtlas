@@ -145,3 +145,10 @@ Current frozen canonical implementation > verified repository state > documented
 ## Housekeeping rule
 
 After every meaningful engineering transition, update this file's `Last Updated` field and the affected state sections. A stale master state is itself a continuity defect.
+
+
+## 2026-12-01 replay-safety update
+
+ARG PR #143 head `2a6bd2fdddcd2d07d01f2fc6d62661124146949c` contains a narrow timeout-retry safeguard and regression tests for ambiguous post-effect timeout, explicit pre-effect retry, and stable provider idempotency-key reuse. Exact-head CI was pending at the time of this record; implementation must not be promoted to CI-VERIFIED until the complete required workflows pass. The earlier four-workflow success at `76f4f9f2e01b060567c5a3054fe85148650da2a3` remains valid only for that earlier head.
+
+Production permissions remain NOT VERIFIED. No production DB access or changes occurred. The runtime-role privilege checklist and restrictions, including explicit TRUNCATE/DDL protection, are recorded in section 10 of `docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md`. PR #143 remains draft/unmerged; ArgCore 008, architecture, production, deployment, and spending remain frozen.
