@@ -313,3 +313,36 @@ This is a requirements checklist derived from the current adapter SQL and migrat
 - Production runtime grants and TRUNCATE protection: UNVERIFIED / NOT AUTHORIZED.
 - PR #143: OPEN / DRAFT / UNMERGED.
 - ARG Functional v1: IN PROGRESS.
+
+
+### 10.5 Corrected exact-head CI result — 2026-12-01
+
+The corrected final PR #143 head `2a6bd2fdddcd2d07d01f2fc6d62661124146949c` completed all four required workflows successfully:
+
+| Workflow | Run | Conclusion |
+|---|---:|---|
+| Arg Orchestration CI | [46570125951](https://github.com/Kelziejordan/Arg/actions/runs/46570125951) | SUCCESS |
+| ArgOS Proof Spine | [46570125983](https://github.com/Kelziejordan/Arg/actions/runs/46570125983) | SUCCESS |
+| Arg B1 Denial Boundary | [46570126001](https://github.com/Kelziejordan/Arg/actions/runs/46570126001) | SUCCESS |
+| ArgOS Memory Lifecycle | [46570125932](https://github.com/Kelziejordan/Arg/actions/runs/46570125932) | SUCCESS |
+
+The Orchestration CI orchestration job and PostgreSQL integration job both completed SUCCESS. The job log explicitly reports `[GREEN] V2.1 provider execution core contract satisfied`. The PostgreSQL log reports successful canonical execution identity, recovery admission single-use/concurrency/restart/mismatch, TCS hash-chain and fail-closed tests; Knowledge Vault restart/replay; and Companion/PostgreSQL/browser/fresh-process proofs.
+
+Exact-head retained artifacts:
+- Companion PostgreSQL evidence: 214,186 bytes; artifact ID `15450016274`; expires 2026-12-31.
+- Digital Hands evidence: 49,571 bytes; artifact ID `15449781888`; expires 2026-12-31.
+- ArgOS Proof Spine: 1,243 bytes; artifact ID `15450056225`; expires 2027-03-01.
+
+The earlier intermediate-head Memory Lifecycle failure is retained as historical evidence. It exposed the test fixture failing to propagate `effectStarted`; the fixture was corrected and all four workflows passed at the final head above.
+
+### 10.6 Final disposition for this repair
+
+- Timeout replay safeguard: IMPLEMENTED / TESTED / CI-VERIFIED at the bounded execution-core contract.
+- Explicit pre-effect retry boundary: TESTED.
+- Stable idempotency-key handoff for an adapter declaring provider-enforced idempotency: TESTED with a controlled adapter fixture. No real remote provider's idempotency semantics are claimed PROVEN.
+- PostgreSQL identity and recovery admission: prior implementation remains CI-VERIFIED at the adapter/integration boundary.
+- Production runtime grants, RLS behavior, role escalation and TRUNCATE protection: UNVERIFIED / NOT AUTHORIZED.
+- Production migration, deployment and production behavior: NOT DONE / NOT PROVEN.
+- PR #143: OPEN / DRAFT / UNMERGED.
+- ArgCore 008 and accepted architecture: FROZEN.
+- ARG Functional v1 overall: IN PROGRESS; full acceptance and independent follow-up review remain outstanding.
