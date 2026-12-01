@@ -64,6 +64,33 @@ Next bounded work:
 
 No Supabase migration, secret change, Vercel deployment, public exposure or live trading is authorized by this direction.
 
+## Track B delivery checkpoint — local evidence bridge
+
+Trading repository PR #18:
+https://github.com/Kelziejordan/ArgusTradingBotv11/pull/18
+
+Status: OPEN / DRAFT / UNMERGED / MERGEABLE
+
+Exact head:
+`8d5e56bc1859b140a4bdeb508130ed6ebcfc5e8d`
+
+Changed files:
+- Manual-only `Paper Session Artifact Summary Adapter` workflow.
+- Bounded retained journal/report parser.
+- Sanitized summary builder.
+- Summary allowlist regression test.
+- Termux/local dashboard instructions.
+- Existing npm test command updated.
+
+Exact-head CI passed:
+- Trading Paper Bot Verification — run `46644996188`, job `verify`.
+- Node.js CI (no deployment) — run `46644996187`, jobs `verify (ubuntu-26.04)` and `verify (ubuntu-24.04)`.
+- Both workflows completed successfully; type check, trading/accounting tests and production build passed.
+
+The new manual summary workflow itself has not yet been dispatched. PR #18 has no submitted review and remains draft/unmerged. No Supabase migration, secret change, Vercel deployment, live order or real-money action occurred.
+
+The intended phone path is local Termux: download the sanitized summary artifact, set `ARGOS_PAPER_SESSION_SUMMARY_PATH`, and run the already-merged read-only dashboard on localhost. This avoids the unfinished PR #12 hosted delivery chain.
+
 ## 7S / ARRE — bounded simulation completion
 
 Historical source repository: `Kelziejordan/ArgosEvolved`.
