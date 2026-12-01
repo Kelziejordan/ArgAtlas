@@ -42,3 +42,6 @@ ArgAtlas records evidence without promoting unsupported claims. Historical artif
 The [repository role declaration](./REPOSITORY_ROLE_DECLARATION.md) defines ArgAtlas's documentary authority and its boundary from executable runtime authority.
 
 **Branch note:** the November 24 operations records and README update are currently on the draft ArgAtlas PR #4 branch. They are committed and verified on that branch, not yet merged to ArgAtlas main.
+
+
+Latest engineering update (2026-12-01): the append-only [ARG Functional v1 recovery reconciliation checkpoint](./docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md) now records the timeout retry safeguard, regression cases, and production runtime-role permission requirements. Exact-head CI was pending at the time of the update; PR #143 remains draft/unmerged and no production change was made.
