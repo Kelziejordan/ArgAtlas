@@ -1,7 +1,7 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-11-29
+Last Updated: 2026-11-30
 
 ## Identity
 
@@ -19,7 +19,7 @@ Knowledge Vault is the intended canonical knowledge substrate.
 The Multi-LLM Orchestrator is now infrastructure within the ecosystem, not the destination.
 VTM/CSRE, 7S/ARRE, Experience, DigitalHands, and application branches remain governed expansion boundaries and must be advanced only when evidence justifies them.
 
-ARG Functional v1 persistence is implemented and its corrected-head test steps passed at the inspected boundaries, but the complete exact-head workflows are not CI-verified: Proof Spine and Orchestration failed at final artifact upload because GitHub Actions storage quota is exhausted. Recovery/resume acceptance remains NOT PROVEN. See `docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md`. This remains a bounded G2 deliverable and does not close G2 or the full canonical lifecycle.
+ARG Functional v1 persistence and the two bounded PostgreSQL repairs are IMPLEMENTED, TESTED, and CI-VERIFIED at PR #143 head `76f4f9f2e01b060567c5a3054fe85148650da2a3`. All four exact-head workflows passed; the Orchestration CI run retained Companion PostgreSQL and Digital Hands evidence. PostgreSQL execution identity and single-use recovery admission are verified at the adapter boundary. Full ArgCore 008 recovery authorization binding, orchestrator workflow resume, and production operation remain NOT PROVEN. See the 2026-11-30 addendum in `docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md`. This remains a bounded G2 deliverable and does not close G2 or the full canonical lifecycle.
 
 ## Current benchmark state
 
@@ -118,21 +118,22 @@ Canonical Arg main baseline:
 Working branch:
 `work/arg-functional-v1-persistence-001`
 
-Corrected PR #143 head:
-`d2ef5db68b071efad52015407a4aa9bb3176ec60`
+Verified PR #143 head:
+`76f4f9f2e01b060567c5a3054fe85148650da2a3`
 
 Draft PR:
 https://github.com/Kelziejordan/Arg/pull/143
 
-At the corrected head, B1 Denial Boundary and Memory Lifecycle workflows passed. Proof Spine and Orchestration test steps (including PostgreSQL TCS/Vault, Companion, browser/fresh-process, governance, and ArgCore 008 R8 checks) passed, but the workflows failed at artifact upload because GitHub Actions storage quota was exhausted. The exact-head test outputs are inspected, but the workflow set is not green and exact-head artifacts were not retained. Dependency-aware resume, execution-bound recovery admission, and persisted human-approval wait/resume remain NOT PROVEN. ArgCore 008 and both accepted architectures remain frozen. No production migration, deployment, or protected merge occurred.
+At the repaired head, all four exact-head workflows passed: Orchestration CI [46565559425](https://github.com/Kelziejordan/Arg/actions/runs/46565559425), Proof Spine [46565559525](https://github.com/Kelziejordan/Arg/actions/runs/46565559525), B1 Denial Boundary [46565559444](https://github.com/Kelziejordan/Arg/actions/runs/46565559444), and Memory Lifecycle [46565561352](https://github.com/Kelziejordan/Arg/actions/runs/46565561352). The PostgreSQL job applied the new additive migration to disposable CI PostgreSQL and passed canonical execution identity plus single-use recovery-admission tests, including mismatch, competing-attempt, and fresh-process restart cases. Companion PostgreSQL and Digital Hands artifacts were retained. Full ArgCore 008 recovery authorization binding, orchestrator workflow resume, dependency-aware continuation, persisted human-approval wait/resume, and production behavior remain NOT PROVEN. ArgCore 008 and both accepted architectures remain frozen. No production migration, deployment, or protected merge occurred.
 
 PR #143 remains draft and unmerged pending review and explicit operator authorization. CI verification is not production proof. G2 remains active until its full register is satisfied.
 
 ## Current next gate
 
-1. Review PR #143 and its exact-head evidence.
-2. Merge only after explicit operator authorization.
-3. Complete post-merge verification. Production migration/deployment remains a separate, explicitly authorized gate.
+1. Complete the independent second-AI cross-audit of PR #143 head `76f4f9f2e01b060567c5a3054fe85148650da2a3` and disposition findings.
+2. Reconcile this verified state into ArgAtlas continuity records.
+3. Obtain a separate explicit merge decision; PR #143 remains draft and unmerged.
+4. Complete post-merge verification only after authorized merge. Production migration/deployment remains a separate, explicitly authorized gate.
 4. Continue remaining G2 items from the existing G1-G10 register; do not declare G2 complete from this bounded slice.
 5. After ARG Functional v1 is shipped, the next user-selected milestone is LinkedIn profile and professional positioning.
 6. Preserve the independent Governance Benchmark as a secondary research track; it does not displace the current completion objective.

@@ -162,3 +162,87 @@ Status:
 - Overall ARG Functional v1: IN PROGRESS.
 
 This checkpoint supersedes the 2026-11-26 current-status claims only where they conflict with the corrected 2026-11-29 evidence. The 2026-11-26 checkpoint remains preserved as historical evidence.
+
+
+---
+
+## 9. Post-repair verification addendum — 2026-11-30 (America/Edmonton)
+
+This addendum supersedes the earlier current-status statements in this checkpoint only for the repaired PR #143 head below. Earlier findings and failed-run evidence remain historical records of the prior commit and are not rewritten.
+
+### 9.1 Exact source state
+
+- Runtime repository: `Kelziejordan/Arg`
+- PR: [#143 — ARG Functional v1 persistence integration](https://github.com/Kelziejordan/Arg/pull/143)
+- Branch: `work/arg-functional-v1-persistence-001`
+- Baseline verified before implementation: `0017b5cc139dc7d493b27ecb6345889ea3c5115b`
+- Repaired and CI-verified head: `76f4f9f2e01b060567c5a3054fe85148650da2a3`
+- PR state: OPEN / DRAFT / UNMERGED.
+- ArgCore dependency: `@kelziejordan/argcore@1.0.0-argcore-008` — unchanged and FROZEN.
+
+### 9.2 Repairs implemented
+
+1. PostgreSQL TCS now derives its execution identity from the same canonical task/correlation function used by the orchestrator. It validates that the durable EXECUTION_INTENT state carries the same task and execution ID.
+2. PostgreSQL now supports single-use recovery admission backed by an additive table with unique recovery and execution identities. The operation validates source evidence and the exact interrupted intent, rejects mismatched/repeated/competing attempts, and writes an immutable `RECOVERY_ADMISSION_CLAIMED` TCS event in the same transaction.
+3. Integration tests assert identity agreement across the PostgreSQL claim, EXECUTION_INTENT and VERIFIED_RESULT records; mismatch/repeat/competition rejection; and fresh-process restart persistence.
+4. The Orchestration CI workflow applies the new migration only to its disposable PostgreSQL service.
+
+Changed files:
+- `src/tcs/postgres-adapter.js`
+- `tests/tcs-postgres-integration.mjs`
+- `supabase/migrations/20261130010000_tcs_recovery_admission.sql`
+- `.github/workflows/orchestration.yml`
+
+The implementation is additive and did not change ArgCore 008, the accepted architecture, production settings, or production databases.
+
+### 9.3 Exact-head CI evidence
+
+All four workflows completed SUCCESS against `76f4f9f2e01b060567c5a3054fe85148650da2a3`:
+
+| Workflow | Run | Conclusion |
+|---|---:|---|
+| Arg Orchestration CI | [46565559425](https://github.com/Kelziejordan/Arg/actions/runs/46565559425) | SUCCESS |
+| ArgOS Proof Spine | [46565559525](https://github.com/Kelziejordan/Arg/actions/runs/46565559525) | SUCCESS |
+| Arg B1 Denial Boundary | [46565559444](https://github.com/Kelziejordan/Arg/actions/runs/46565559444) | SUCCESS |
+| ArgOS Memory Lifecycle | [46565561352](https://github.com/Kelziejordan/Arg/actions/runs/46565561352) | SUCCESS |
+
+The real PostgreSQL integration log reports:
+
+`PASS: PostgreSQL TCS canonical execution identity, recovery admission single-use/concurrency/restart/mismatch, claims, transitions, hash-chain validation, and fail-closed`.
+
+The same workflow also passed PostgreSQL Knowledge Vault restart/replay, Companion bootstrap, and Companion real-browser PostgreSQL/fresh-process proof.
+
+### 9.4 Retained evidence
+
+Orchestration CI run `46565559425` retained:
+- `companion-postgres-evidence-46565559425-1` — 213,763 bytes; artifact ID `15447975965`.
+- `digital-hands-evidence-46565559425-1` — 49,574 bytes.
+
+Both artifacts were present and unexpired at verification; recorded expiry is 2026-12-31. Evidence upload is therefore restored for these workflow outputs. This does not constitute an account-wide storage inventory.
+
+### 9.5 Corrected proof boundary
+
+- Canonical PostgreSQL execution identity: IMPLEMENTED / TESTED / CI-VERIFIED at the adapter and integration-test boundary.
+- PostgreSQL single-use recovery admission: IMPLEMENTED / TESTED / CI-VERIFIED for target binding, mismatch/repeat rejection, competing-attempt exclusion, and fresh-process restart persistence.
+- Recovery admission is durable admission evidence only. It does not authorize replay of an external action whose outcome is unknown.
+- Full ArgCore 008 recovery-authorization binding to the actual interrupted external action remains NOT PROVEN.
+- Orchestrator workflow resume, dependency-aware continuation, persisted human-approval wait/resume, and remote-provider exactly-once semantics remain NOT PROVEN.
+- Production database role/grant compatibility, production migration, deployment, and production behavior remain NOT PROVEN / NOT AUTHORIZED.
+- Independent second-AI cross-audit remains OUTSTANDING.
+
+### 9.6 Current disposition
+
+- PR #143: OPEN / DRAFT / UNMERGED.
+- ArgCore 008: FROZEN.
+- Accepted ARG architecture: FROZEN.
+- Production, deployment, production database mutation, and spending: FROZEN.
+- Implementation: IMPLEMENTED.
+- Tests: TESTED.
+- Exact-head workflows: CI-VERIFIED.
+- Retained workflow artifacts: VERIFIED PRESENT.
+- Merged: NO.
+- Deployed: NO.
+- Proven in production: NO.
+- ARG Functional v1 overall: IN PROGRESS.
+
+Next action: complete the independent second-AI cross-audit of exact head `76f4f9f2e01b060567c5a3054fe85148650da2a3`, disposition findings, and request a separate merge decision. Production validation remains a separate later gate.
