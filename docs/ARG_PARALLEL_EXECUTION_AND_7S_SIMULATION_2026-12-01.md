@@ -146,6 +146,21 @@ Explicit exclusions:
 - No claim of autonomous live self-healing, general recovery/resume or production repair.
 - The simulation may be marked FUNCTIONAL / TESTED only after its own full end-to-end acceptance suite passes. It remains SIMULATION, not production recovery proof.
 
+### 7S isolated implementation checkpoint
+
+A standalone completion candidate was implemented and tested locally as `ARG_7S_Simulation_v1.zip`.
+
+- SHA-256: `a8ec28596babfd2ed8e4862ae013e2f41e24c9f7401c3b2237a6f350f4cbe8f5`.
+- Strict TypeScript build: PASS.
+- Test suite: 9/9 PASS.
+- Covered: successful closed loop, Governor denial, unsupported ARRE target, post-repair validation failure and rollback, TCS write failure, duplicate run identity, unsupported target, unhealthy baseline, and quarantine of an isolated lineage when post-promotion evidence recording fails.
+- The package uses source-faithful minimal VCE/ARRE behavior and dependency-injected interfaces compatible with the historical components.
+- It is IMPLEMENTED and TESTED in isolation only. It is NOT INTEGRATED into ArgosEvolved or active Arg, not CI-verified in either repository, and not deployed.
+- Its default trace is in-memory. A caller may supply an external evidence sink; process-local run-ID registry is not restart-safe.
+- It does not patch live code, files, databases or external systems.
+
+This package is a testable integration candidate, not a claim that the historical API route has been replaced or that active ARG has a working 7S runtime. The route and ValidationRun Test 6 still require the integration described in `INTEGRATION_NOTES.md` inside the package.
+
 ### 7S acceptance tests
 
 - Expected anomaly detected.
