@@ -1,7 +1,7 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-11-26
+Last Updated: 2026-12-01
 
 ## Identity
 
@@ -104,10 +104,12 @@ H-094 is not the current engineering gate unless evidence shows that it blocks t
 
 ## Active delivery checkpoint — ARG Functional v1
 
-Status: CI-VERIFIED / DRAFT PR / NOT MERGED / NOT DEPLOYED
+Status: BOUNDED E2E CI-VERIFIED / FULL CERTIFICATION IN PROGRESS / DRAFT PR / NOT MERGED / NOT DEPLOYED
 
 The current implementation and evidence checkpoint is:
-`docs/PROJECT_STATE_2026-11-26.md`
+`docs/ARG_FUNCTIONAL_V1_CERTIFICATION_2026-12-01.md`
+
+The 2026-11-26 checkpoint remains immutable historical evidence.
 
 Canonical Arg repository:
 `Kelziejordan/Arg`
@@ -119,22 +121,26 @@ Working branch:
 `work/arg-functional-v1-persistence-001`
 
 Exact CI-verified head:
-`41a8989ca87ad1bcce770ac90d473e9ccd4847ab`
+`651932b429fc5b16e79ae2445e8d92cf1a4bf9c4`
 
 Draft PR:
 https://github.com/Kelziejordan/Arg/pull/143
 
-All four exact-head CI workflows passed. The PostgreSQL TCS + Knowledge Vault integration, fresh-process recovery, exactly-once observation identity, replay rejection, Companion UI E2E, and file-backed regression suites are CI-verified. ArgCore 008 and both accepted architectures remain frozen. No production migration, deployment, or protected merge occurred.
+All four exact-head CI workflows passed. The 390x844 Playwright Companion flow, explicit approval, Governor/ArgCore 008 admission, real browser actuation, PostgreSQL TCS + Knowledge Vault persistence, replay rejection and fresh-process evidence verification are CI-verified. Exact-head artifacts are retained. This is bounded CI proof, not full production certification.
 
-PR #143 remains draft and unmerged pending review and explicit operator authorization. CI verification is not production proof.
+Open proof boundaries: physical-device acceptance, live provider/economic-gate integration, general multi-node DAG scheduling, in-flight workflow resume, and independent second-AI cross-audit. The generic execute route remains fail-closed. ArgCore 008 and both accepted architectures remain frozen. No production migration, deployment, or protected merge occurred.
+
+PR #143 remains draft and unmerged pending independent review and explicit operator merge authorization.
 
 ## Current next gate
 
-1. Review PR #143 and its exact-head evidence.
-2. Merge only after explicit operator authorization.
-3. Complete post-merge verification. Production migration/deployment remains a separate, explicitly authorized gate.
-4. After ARG Functional v1 is shipped, the next user-selected milestone is LinkedIn profile and professional positioning.
-5. Resume the independent Governance Benchmark harness as a preserved secondary track when selected; do not let it displace the current completion objective.
+1. Obtain the independent second-AI cross-audit of PR #143 at exact head `651932b429fc5b16e79ae2445e8d92cf1a4bf9c4`.
+2. Close only evidence-backed findings within the existing scope.
+3. Perform physical phone acceptance through an explicitly authorized non-production path; no deployment or Preview activation is implied.
+4. Decide whether general DAG scheduling and in-flight workflow resume are v1 requirements or separately deferred capabilities.
+5. Merge only after review and explicit operator authorization; post-merge verification and production migration/deployment remain separate gates.
+6. After ARG Functional v1 is shipped, the next user-selected milestone is LinkedIn profile and professional positioning.
+7. Resume the independent Governance Benchmark harness as a preserved secondary track when selected; do not let it displace the current completion objective.
 
 ## Evidence hierarchy
 
