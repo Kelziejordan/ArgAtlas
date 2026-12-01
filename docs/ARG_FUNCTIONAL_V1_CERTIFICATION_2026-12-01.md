@@ -184,3 +184,8 @@ Next gate:
 6. Keep PR #143 draft/unmerged until review and explicit operator merge authorization.
 
 No merge, deployment, production database mutation, credential use, paid provider call, or ARG-X integration occurred during this reconciliation.
+
+
+## 9. PR portfolio reconciliation
+
+The complete current open-PR inventory, closed/superseded lineage, exact-head evidence, blockers, utility dispositions, and deployment-containment findings are recorded in [ARG PR Portfolio Reconciliation — 2026-12-01](./ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md). The register covers Arg, ArgCore, ArgLearn, and ArgAtlas. ARG-X remains a separately governed and deferred workspace. Inventory reconciliation does not mean every PR is accepted, merged, or production-ready.
