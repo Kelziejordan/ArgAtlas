@@ -246,3 +246,70 @@ Both artifacts were present and unexpired at verification; recorded expiry is 20
 - ARG Functional v1 overall: IN PROGRESS.
 
 Next action: complete the independent second-AI cross-audit of exact head `76f4f9f2e01b060567c5a3054fe85148650da2a3`, disposition findings, and request a separate merge decision. Production validation remains a separate later gate.
+
+
+---
+
+## 10. Timeout replay-safety and production permission gate — 2026-12-01
+
+This is an append-only update. It records work on the current PR #143 head and does not rewrite the 2026-11-29/30 evidence above.
+
+### 10.1 Exact runtime state
+
+- ARG PR: [#143](https://github.com/Kelziejordan/Arg/pull/143)
+- Branch: `work/arg-functional-v1-persistence-001`
+- Current head at this record: `2a6bd2fdddcd2d07d01f2fc6d62661124146949c`
+- PR state verified: OPEN / DRAFT / UNMERGED.
+- ArgCore 008, accepted architecture, production database, deployment and spending remain FROZEN.
+
+### 10.2 Timeout retry repair
+
+The independent review identified that the execution core could retry a timeout after the external provider may already have performed the effect.
+
+The repair now:
+- Preserves the explicit `effectStarted` signal from provider errors.
+- Allows retry only when the provider explicitly establishes `effectStarted === false`, or the adapter declares a provider-enforced idempotency contract.
+- Supplies the same deterministic request ID as `idempotencyKey` on every attempt.
+- Leaves ambiguous timeout outcomes non-retryable by default because timeout does not establish whether the external effect occurred.
+- Does not enable provider-enforced idempotency for any real provider adapter merely by assumption.
+
+Regression coverage added:
+- A provider records an external effect and then times out; configured retries are present, but the provider is invoked once and the external effect count remains one.
+- A provider explicitly rejects before effect start; a retry is permitted and succeeds.
+- An idempotent test adapter receives the same non-empty idempotency key on both attempts.
+
+A first CI attempt exposed a test-fixture defect: the shared test provider did not propagate the explicit `effectStarted` field. That fixture was corrected in commit `2a6bd2fdddcd2d07d01f2fc6d62661124146949c`. The earlier failed run is retained as evidence; it is not relabeled as passing.
+
+At the time of this addendum, exact-head workflows for `2a6bd2fdddcd2d07d01f2fc6d62661124146949c` were still running. Final conclusions must be updated only after all relevant workflow runs complete.
+
+### 10.3 Production database permission requirements — NOT VERIFIED / NO PRODUCTION CHANGE
+
+The inspected migrations revoke privileges from `public`, `anon`, and `authenticated`, enable RLS, and explicitly defer service-role grants to a separate deployment review. Therefore disposable PostgreSQL CI does not prove that the production runtime role can safely operate the TCS tables.
+
+Before any separately authorized production activation, inspect the actual runtime role and effective inherited privileges. The permission review must establish:
+
+| Object | Runtime operations required by inspected adapter | Restrictions to verify |
+|---|---|---|
+| `tcs_execution_claims` | SELECT, INSERT, UPDATE of claim status | No DELETE or TRUNCATE; no ownership/superuser/bypass path beyond the approved service role |
+| `tcs_journal_events` | SELECT, INSERT | No UPDATE, DELETE, or TRUNCATE |
+| `tcs_journal_head` | SELECT, UPDATE (journal insert triggers advance the singleton head) | No DELETE or TRUNCATE; update only through the approved runtime path |
+| `tcs_recovery_admissions` | SELECT, INSERT | No UPDATE, DELETE, or TRUNCATE |
+
+Additional checks:
+- Confirm the intended runtime database role, its memberships, inherited grants, ownership, and effective privileges; do not infer these from a role name.
+- Confirm RLS is enabled and that the chosen service-role access path behaves as intended.
+- Confirm append-only trigger protections and unique constraints remain active.
+- Explicitly inspect `TRUNCATE` privilege because row-level UPDATE/DELETE triggers do not protect against TRUNCATE.
+- Ensure the application runtime role cannot disable triggers, alter tables, drop tables, or assume a more privileged role.
+- Validate migration ordering and idempotence in a disposable environment before any production migration proposal.
+- Record the exact role, grants, catalog query outputs, migration version, and test evidence before claiming production compatibility.
+
+This is a requirements checklist derived from the current adapter SQL and migration definitions, not proof that the production grants are correct. No production connection, grant, migration, or database mutation was performed or authorized.
+
+### 10.4 Current disposition
+
+- Timeout retry safety: IMPLEMENTED; exact-head CI verification pending at the time of writing.
+- PostgreSQL identity and recovery admission repairs: inherited from the prior CI-verified head; no changes to those repairs in this timeout patch.
+- Production runtime grants and TRUNCATE protection: UNVERIFIED / NOT AUTHORIZED.
+- PR #143: OPEN / DRAFT / UNMERGED.
+- ARG Functional v1: IN PROGRESS.
