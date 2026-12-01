@@ -169,6 +169,8 @@ Production status remains NOT DEPLOYED / NOT PROVEN IN PRODUCTION. The new migra
 
 ## Current checklist strategy
 
+The open and historical PR portfolio is reconciled in [ARG PR Portfolio Reconciliation — 2026-12-01](./ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md). Each PR must be integrated, superseded, deferred with a re-entry condition, or blocked with a specific reason; a green component test alone does not complete a PR.
+
 1. Obtain an independent second-AI cross-audit of PR #143 at exact head `651932b429fc5b16e79ae2445e8d92cf1a4bf9c4`.
 2. Resolve only evidence-backed findings within the accepted scope.
 3. Perform physical phone acceptance through an explicitly authorized non-production path; no Preview or Production deployment is implied.
@@ -178,7 +180,7 @@ Production status remains NOT DEPLOYED / NOT PROVEN IN PRODUCTION. The new migra
 5. After ARG Functional v1 is shipped, proceed to the next user-selected milestone: LinkedIn profile and professional positioning.
 6. Preserve the Governance Benchmark, VTM, ACL-001, and remaining lifecycle gates as separate tracks. Reopen them only when the active objective requires them or the user selects them.
 
-Do not rebuild accepted foundations, reopen settled Preview deployment concerns, or expand scope because an adjacent improvement is discoverable.
+Do not rebuild accepted foundations or expand scope because an adjacent improvement is discoverable. Vercel Preview automation remains FROZEN and the previewDeploymentsDisabled setting remains UNVERIFIED because current project metadata does not expose that field. Read-only deployment queries returned no deployments for branches #142, #143, or #144; this does not prove automatic Preview deployment is disabled. Do not push further ARG branch commits or trigger Preview/Production until the disable setting is independently verified.
 ## Evidence hierarchy
 
 Current executable implementation and CI evidence
