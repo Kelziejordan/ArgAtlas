@@ -204,3 +204,12 @@ Unknown or conflicting state remains explicitly unknown or conflicting until evi
 ## Continuity rule
 
 After every meaningful engineering transition, update this file and the relevant current checkpoint. Historical checkpoints remain immutable records of their time and are not retroactively rewritten.
+
+
+## 2026-12-01 timeout replay-safety and production permission update
+
+ARG PR #143 advanced to `2a6bd2fdddcd2d07d01f2fc6d62661124146949c` on its existing branch. The execution core now requires either an explicit pre-effect failure (`effectStarted === false`) or a provider-enforced idempotency declaration before retrying; the same deterministic request ID is passed as the idempotency key. Regression tests cover an external effect followed by timeout (exactly one provider call), explicit pre-effect rejection (safe retry), and stable idempotency-key reuse. Exact-head CI was still running when this state was recorded; do not call this CI-verified until the workflows finish successfully.
+
+Production permission gate remains UNVERIFIED and untouched. The adapter's required runtime operations are SELECT/INSERT on journal events, SELECT/UPDATE on journal head, SELECT/INSERT/UPDATE on execution claims, and SELECT/INSERT on recovery admissions. Verify effective grants, role memberships, RLS behavior, ownership/bypass capabilities, and absence of DELETE/TRUNCATE/DDL privileges as applicable before any separately authorized production activation. No production database was accessed or changed. See the appended section 10 in `docs/ARG_FUNCTIONAL_V1_RECOVERY_RECONCILIATION_2026-11-29.md`.
+
+PR #143 remains OPEN / DRAFT / UNMERGED. ArgCore 008, accepted architecture, production, deployment, and spending remain FROZEN. ARG Functional v1 remains IN PROGRESS.
