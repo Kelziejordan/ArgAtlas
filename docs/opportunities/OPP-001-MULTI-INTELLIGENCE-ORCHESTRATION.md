@@ -78,7 +78,39 @@ Agreement with ARGUS or another provider is not, by itself, a correctness signal
 
 Baseline knowledge and ARG-generated observations must remain distinguishable. New observations should not silently overwrite prior benchmark evidence or provider profiles. Model version changes must be tracked because performance evidence may not transfer between versions.
 
-### 3.4 Selection authority
+### 3.4 Epistemic integrity and self-directed learning
+
+Epistemic integrity is a core ArgLearn requirement. ArgLearn must never fabricate knowledge, invent supporting evidence, or express confidence merely to produce a recommendation. An honest statement of uncertainty is a successful and useful outcome when the available evidence does not justify a stronger conclusion.
+
+ArgLearn must be able to state, where supported:
+- “Recommend Claude based on documented capabilities.”
+- “Consider Gemini for this particular evidence-heavy task.”
+- “Use multiple providers because uncertainty, consequence or task complexity is high.”
+- “There is not enough information to distinguish the providers yet.”
+- “I do not have sufficient evidence to make a recommendation.”
+
+Recommendations must identify their basis and distinguish documented capabilities, provider-published claims, independent evaluations, and ARG-validated observations. ArgLearn must not present inference as fact, marketing claims as independent proof, or absence of evidence as evidence of equivalence.
+
+When ArgLearn identifies a material knowledge gap, it should create a structured learning requirement for itself rather than fill the gap with speculation. A learning requirement should record:
+- The unresolved question or capability gap.
+- Why the gap matters to future task selection or answer quality.
+- What evidence would be sufficient to reduce the uncertainty.
+- Suitable sources, evaluations or real-world observations to investigate.
+- Relevant task/provider/model-version scope.
+- Priority, provenance, confidence and a revisit condition.
+
+Learning requirements are not acquired knowledge and do not authorize spending, provider activation, external research, or execution. They are durable records of what ArgLearn should improve when an authorized opportunity and suitable evidence become available.
+
+ArgLearn's knowledge lifecycle must keep at least three concepts distinct:
+1. **Knowledge:** what current evidence supports, with provenance and confidence.
+2. **Uncertainty:** what is unknown, disputed, stale, incomplete or not sufficiently established.
+3. **Learning requirements:** what should be investigated or evaluated to improve future recommendations.
+
+When new evidence becomes available, ArgLearn must evaluate its quality and relevance before updating knowledge. It must preserve the prior basis and the provenance of the change; a learning requirement must not silently become a knowledge assertion simply because it was investigated. If evidence remains insufficient, ArgLearn must retain the uncertainty and say so.
+
+This capability makes recognition of knowledge limits part of ArgLearn's intelligence, not a failure state. The system must be rewarded for calibrated abstention and transparent gap identification rather than pressured to manufacture an answer.
+
+### 3.5 Selection authority
 
 ARG determines the recommended number and combination of providers according to the task, baseline knowledge, accumulated validated observations, risk, uncertainty, availability and authorized budget.
 
@@ -223,7 +255,10 @@ Implementation may be considered only after the Functional v1 certification gate
 1. User can submit a topic/task and choose automatic or manual provider selection.
 2. Automatic selection works from baseline knowledge before ARG has accumulated its own history.
 3. Baseline recommendations disclose provenance, confidence and lack of ARG-specific validation.
-4. ArgLearn can update recommendations from independently evaluated, attributable outcomes.
+4. ArgLearn can explicitly abstain or state that available evidence is insufficient to distinguish providers; it never fabricates evidence or confidence to force a recommendation.
+5. Material knowledge gaps produce structured, provenance-aware learning requirements with evidence needs and revisit conditions; these requirements are not represented as acquired knowledge or authorization.
+6. ArgLearn keeps supported knowledge, uncertainty and learning requirements distinct, and only updates knowledge after evaluating new evidence.
+7. ArgLearn can update recommendations from independently evaluated, attributable outcomes.
 5. Selection accounts for task needs, uncertainty, provider capability/version, availability, context limits and authorized cost.
 6. Each selected provider receives an equivalent canonical evidence package.
 7. Complete returned provider reports are individually preserved and inspectable.
