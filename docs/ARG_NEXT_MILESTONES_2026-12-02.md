@@ -27,16 +27,16 @@ Current baseline:
 - Original strict TypeScript build and isolated tests: PASS, 9/9; archive remains unchanged.
 - Active ARG integration candidate: PR [#145](https://github.com/Kelziejordan/Arg/pull/145), OPEN / DRAFT / UNMERGED.
 - Branch: `feat/arg-7s-simulation-integration-v1`.
-- Exact candidate head: `58d92cb576bed5bb2759695e5553311af1f956ce`; base: active ARG main `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- Exact candidate head: `38a80496c3a617c86c828e492f6e20ab5c0d2775`; base: active ARG main `d9e7525e43335d83c752eac614fe48d7a8863faf`.
 - ArgCore 008 and PostgreSQL TCS are consumed without modifying ArgCore or adding a migration.
 - Actual fixture patch runs inside the ArgCore 008 governed executor; an inert fixture provider descriptor satisfies the request contract and is never invoked.
 - Canonical PostgreSQL claim precedes execution; durable 7S stages and ArgCore lifecycle events are appended; failure restores the fixture baseline.
 - Candidate-only lineage evidence is persisted in TCS. This is simulation evidence, not promotion of a live LEO node or stable lineage.
 - Exact-head CI PASS:
-  - Arg Orchestration CI run `47215487534` — both orchestration regression and PostgreSQL TCS jobs PASS; M1 adapter and PostgreSQL restart/replay steps PASS.
-  - ArgOS Memory Lifecycle run `47215487529` — PASS.
-  - ArgOS Proof Spine run `47215487764` — PASS.
-  - Arg B1 Denial Boundary run `47215488056` — PASS.
+  - Arg Orchestration CI run `47215815351` — both orchestration regression and PostgreSQL TCS jobs PASS; M1 adapter and PostgreSQL restart/replay steps PASS.
+  - ArgOS Memory Lifecycle run `47215815328` — PASS.
+  - ArgOS Proof Spine run `47215815610` — PASS.
+  - Arg B1 Denial Boundary run `47215815272` — PASS.
 - PostgreSQL M1 test verifies ordered stage history, terminal claim status, complete journal hash chain, fresh-process read and replay rejection.
 
 Remaining work:
@@ -48,7 +48,7 @@ Remaining work:
 Acceptance:
 - Active ARG path: VCE detection → strict one-action ARRE proposal → ArgCore 008 admission → isolated fixture patch inside the governed executor → VCE revalidation → durable PostgreSQL TCS evidence → candidate-only lineage evidence.
 - Original nine isolated tests remain intact; active ARG adapter tests and fresh-process PostgreSQL restart/replay proof pass.
-- Denial, duplicate identity, TCS write failure and post-repair validation failure restore baseline and fail closed.
+- Denial, duplicate identity, TCS write failure before patch, TCS write failure after patch but before verification, and post-repair validation failure restore baseline and fail closed.
 - Explicitly report SIMULATION; no live self-healing or stable-promotion claim.
 - PR #145 independent review and acceptance remain outstanding before merge.
 ### M2 — Independent review and ARG Functional v1 certification
