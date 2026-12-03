@@ -1,7 +1,18 @@
 # ArgAtlas Project State
 
-Date: 2026-09-27
-Status: CURRENT — FRESH ENGINEERING RESTART
+Date: 2026-12-03
+Status: CURRENT — ARG FUNCTIONAL V1 IN PROGRESS; LATEST PR #143 HEAD HAS MIXED CI
+
+## Current source-state update — 2026-12-03
+
+The December 1 exact-head certification snapshot remains immutable at [ARG Functional v1 Certification — 2026-12-01](./docs/ARG_FUNCTIONAL_V1_CERTIFICATION_2026-12-01.md). The live source delta is recorded in [ARG Functional v1 Status — 2026-12-03](./docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-03.md).
+
+- Arg main: `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- Arg PR #143 branch: `work/arg-functional-v1-persistence-001`.
+- Current PR #143 head: `8595c9460eee7a02466d1cc88c932b3a762fce70`.
+- Current-head workflows: Arg B1 Denial Boundary PASS; ArgOS Proof Spine PASS; ArgOS Memory Lifecycle FAIL; Arg Orchestration CI FAIL.
+- PR #143 remains OPEN / DRAFT / UNMERGED. Current main/branch comparison is 110 commits ahead and 2 behind, with mergeability reported false.
+- The earlier `651932b429fc5b16e79ae2445e8d92cf1a4bf9c4` four-workflow pass remains valid historical evidence only.
 
 ## Current project position
 
@@ -95,19 +106,51 @@ ARCHITECTURAL TARGET / END-TO-END IMPLEMENTATION REQUIRED.
 Canonical implementation repository:
 Kelziejordan/Arg
 
-Current Arg implementation baseline before this documentation reset:
+Historical Arg implementation baseline before the 2026-09-27 documentation reset:
 2ed9867219d7ae3a931a094f0f9931181ed6ffea
 
-Current Arg main head after the 2026-09-27 documentation reset:
-8fb0a9c61f9abc5c3db86a2517b1b576778b12ea
+Historical Arg main head as reconciled on 2026-11-26:
+9158fdec5f7cad33727b443dcb110ed958b8ab6f
+
+Current Arg Functional v1 working branch:
+work/arg-functional-v1-persistence-001
+
+Exact CI-verified branch head:
+651932b429fc5b16e79ae2445e8d92cf1a4bf9c4
+
+Draft PR:
+https://github.com/Kelziejordan/Arg/pull/143
 
 Current Arg dependency boundary:
-@kelziejordan/argcore 1.0.0-argcore-006
+@kelziejordan/argcore 1.0.0-argcore-008
 
 Current ArgCore repository package:
-@kelziejordan/argcore 1.0.0-argcore-007
+@kelziejordan/argcore 1.0.0-argcore-008
 
-ArgOS must not silently upgrade itself to ArgCore-007. That is a separate contract-upgrade gate.
+ArgLearn dependency pin:
+d129803e6ef09920c47b8a3d8550e84bb97c1ff7
+
+ArgCore 008 remains frozen. Any future ArgCore contract upgrade is a separate explicit gate.
+
+## ARG Functional v1 persistence integration
+
+Status: IMPLEMENTED / TESTED / CI-VERIFIED / NOT MERGED / NOT DEPLOYED
+
+The current checkpoint is `docs/ARG_FUNCTIONAL_V1_CERTIFICATION_2026-12-01.md`. The immutable `docs/PROJECT_STATE_2026-11-26.md` remains the historical persistence checkpoint. PR #143 adds the PostgreSQL Knowledge Vault journal beside PostgreSQL TCS, a shared asynchronous persistence factory, awaited ArgLearn interfaces, Companion completion capture, and restart reconciliation from authoritative TCS records.
+
+Exact-head CI passed all four workflows at `651932b429fc5b16e79ae2445e8d92cf1a4bf9c4`:
+- Arg Orchestration CI — success, including PostgreSQL TCS integration.
+- ArgOS Memory Lifecycle — success.
+- ArgOS Proof Spine — success.
+- Arg B1 Denial Boundary — success.
+
+The PostgreSQL acceptance run verified TCS claims/transitions/concurrency/fresh-process recovery, Vault hash-chain integrity, exactly-once observation identity, concurrent idempotency, Companion bootstrap, real Companion browser execution, replay rejection, and fail-closed storage. The actual UI E2E used a 390x844 Playwright viewport and retained Companion/PostgreSQL and DigitalHands artifacts. Existing file-backed regressions also passed.
+
+This is bounded CI verification, not full certification. Physical-device acceptance, live provider planning, economic-gate integration on the planning-provider call, general multi-node DAG scheduling, in-flight workflow resume, and independent second-AI cross-audit remain open. No live paid provider call, merge, deployment or production database mutation occurred.
+
+TCS remains authoritative execution history; Knowledge Vault is derived memory. If a TCS outcome is durable but Vault capture is interrupted, restart reconciliation creates the missing observation without repeating the external action. Missing or corrupt Vault storage blocks provider invocation.
+
+Production status remains NOT DEPLOYED / NOT PROVEN IN PRODUCTION. The new migration ran only against disposable CI PostgreSQL. PR #143 is draft and unmerged. ArgCore 008 and both accepted architectures remain frozen.
 
 ## Proven boundaries
 
@@ -127,27 +170,26 @@ ArgOS must not silently upgrade itself to ArgCore-007. That is a separate contra
 - Semantic ATL implementation as a complete runtime phase.
 - Production-grade DigitalHands.
 - Complete VTM integration across the canonical lifecycle.
-- Authoritative recovery/resume.
+- In-flight orchestrator workflow resume after an ambiguous external effect; safe replay hold is proven, automatic resume is not.
+- General automatic multi-node DAG scheduling; only exact preverified dependency admission and dependent continuation are proven.
+- Physical-device Companion acceptance; current 390x844 evidence is browser emulation.
+- Live conversation-provider execution and economic preflight integration for that planning call.
+- Independent second-AI cross-audit of PR #143.
 - Fully merged and reverified Multi-LLM-001.
 - Full ecosystem certification as one continuous runtime.
 
 ## Current checklist strategy
 
-The existing governance checklist remains historical execution evidence and is not to be rewritten to fabricate completion.
+The historical PR inventory and dispositions remain preserved in [ARG PR Portfolio Reconciliation — 2026-12-01](./ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md). The ordered current work is in [ARG Next Milestones](./ARG_NEXT_MILESTONES_2026-12-02.md), whose current contents are dated 2026-12-03.
 
-The fresh operational sequence is:
-
-1. Reconcile current repository/package provenance.
-2. Close remaining checklist gates that materially establish lifecycle foundations.
-3. Freeze those proven boundaries.
-4. Implement the minimum ATL contract needed for the canonical lifecycle.
-5. Resolve VTM's exact role at Observation/Validation boundaries.
-6. Integrate DigitalHands through governed execution.
-7. Run one complete real-world lifecycle.
-8. Inject a controlled failure and verify the allowed recovery boundary.
-9. Record evidence and update certification claims.
-
-Do not create a parallel architecture to accomplish this sequence.
+1. M1: interface audit complete per the operator's latest direction; implement the narrow ARG-side adapter and prove its bounded integration.
+2. M2: inspect and repair the two failing exact-head workflows on PR #143; obtain all required green exact-head evidence.
+3. Complete the independent second-AI cross-audit and disposition every finding.
+4. Perform physical phone acceptance through an explicitly authorized non-production path.
+5. Decide whether general DAG scheduling and in-flight workflow resume are v1 requirements or explicitly deferred capabilities.
+6. Merge only with explicit operator authorization, then perform post-merge verification.
+7. Keep production migration and external deployment separate and explicitly authorized.
+ 
 
 ## Evidence hierarchy
 

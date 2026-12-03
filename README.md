@@ -6,16 +6,20 @@ It preserves what is known, what is evidenced, what remains uncertain, and what 
 
 ## Current project state
 
-The current cross-repository checkpoint is [PROJECT_STATE_2026-10-09.md](./docs/PROJECT_STATE_2026-10-09.md). It supersedes earlier status descriptions only where they conflict with verified current authority; historical checkpoints are retained as historical evidence and are not rewritten.
+- [Master Project State](./MASTER_PROJECT_STATE.md) — current ecosystem authority and active engineering gate.
+- [Project State](./PROJECT_STATE.md) — current ARG architecture, implementation status and proof boundaries.
+- [ARG Functional v1 Status — 2026-12-03](./docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-03.md) — current exact-head source and CI reconciliation.
+- [ARG Functional v1 Certification — 2026-12-01](./docs/ARG_FUNCTIONAL_V1_CERTIFICATION_2026-12-01.md) — preserved historical exact-head evidence.
+- [ARG Next Milestones](./docs/ARG_NEXT_MILESTONES_2026-12-02.md) — ordered execution register; the file's current contents are dated 2026-12-03.
+- [ARG PR Portfolio Reconciliation — 2026-12-01](./docs/ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md) — historical PR inventory snapshot.
 
-The current PR-specific continuity addendum for ARG Companion PR #140 is [PR-140-CONTINUITY-RECONCILIATION-2026-11-09.md](./docs/PR-140-CONTINUITY-RECONCILIATION-2026-11-09.md). It records the canonical repository identity, exact PR head, inherited CI/PostgreSQL evidence, and remaining proof boundaries. It does not replace the general project-state checkpoint.
+## Current execution position
 
-Current executable ArgOS dependency: `@kelziejordan/argcore@1.0.0-argcore-008`. The R8/008 recovery/resume authority gate is closed at its bounded tested boundary and the foundation is frozen.
+ARG Functional v1 remains IN PROGRESS. The December 1 exact-head commit passed all four recorded workflows, but the current PR #143 branch has advanced to `8595c9460eee7a02466d1cc88c932b3a762fce70`, where two workflows pass and two fail. Do not describe the earlier all-green result as current-head certification.
 
-Current next gates:
-- Economic track: `ARGOS-AFF-001.2 — Affiliate Offer Validation and Economic Unit Definition`; validate the offer pool and economic unit before implementation expansion.
-- Separate engineering track: publishing-workflow proof associated with PR #91; verify the contract against runtime and tests, then address only demonstrated gaps.
-- Overall canonical lifecycle completion remains NOT_PROVEN.
+M1's interface audit is complete per the operator's latest direction. The next M1 task is the narrow ARG-side adapter, followed by integration and retained proof. M1 and the paper-only M4 track may progress in parallel under the ordered milestone register.
+
+ArgCore 008 and accepted architectures remain frozen. ARG-X remains separate. Production, external deployment, spending, and production database changes remain outside this work.
 
 ## Canonical lifecycle
 
@@ -28,5 +32,3 @@ Recovery is a controlled exception path that rejoins through Observation. Learni
 ## Continuity rule
 
 ArgAtlas records evidence without promoting unsupported claims. Historical artifacts do not automatically override canonical architecture or current executable evidence. CONNECTED, IMPLEMENTED, and EXERCISED are not synonyms for PROVEN; each test proves only its exercised boundary.
-
-See [ATL reconciliation](./docs/ATL-RECONCILIATION.md) and the project-state checkpoint for authority, proof boundaries, risks, and next steps.

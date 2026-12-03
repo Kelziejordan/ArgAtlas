@@ -19,6 +19,8 @@ Knowledge Vault is the intended canonical knowledge substrate.
 The Multi-LLM Orchestrator is now infrastructure within the ecosystem, not the destination.
 VTM/CSRE, 7S/ARRE, Experience, DigitalHands, and application branches remain governed expansion boundaries and must be advanced only when evidence justifies them.
 
+The active delivery direction is governed by the current milestone register in `docs/ARG_NEXT_MILESTONES_2026-12-02.md`: Track A completes ARG Functional v1; Track B advances the separate paper-only commercial proving ground. M1 (7S Simulation) and M4 (paper-trading evidence bridge) may proceed in parallel. Neither track may destabilize the other.
+
 ## Current benchmark state
 
 ### ArgOS Governance Benchmark v1
@@ -38,7 +40,7 @@ The benchmark is explicitly independent of ArgOS. The harness must not depend on
 The required scientific sequence is:
 `IMPLEMENT → VALIDATE HARNESS → BASELINE → GOVERN → MEASURE → REPRODUCE → ANALYZE → PUBLISH`
 
-The immediate engineering gate is therefore implementation and validation of the independent benchmark harness and standardized adapter contract. The frozen ArgOS governance boundary is not to be modified to facilitate benchmark execution.
+When the preserved Governance Benchmark track is resumed, its next gate is implementation and validation of the independent harness and standardized adapter contract. It is not the current primary engineering gate while ARG Functional v1 certification is active. The frozen ArgOS governance boundary is not to be modified to facilitate benchmark execution.
 
 The benchmark's primary paired comparisons are:
 - Temporal baseline vs ArgOS + Temporal
@@ -100,16 +102,30 @@ H-094 is not the current engineering gate unless evidence shows that it blocks t
 9. Benchmark workload semantics, metric denominators, evidence requirements, failure budget, and acceptance criteria are immutable for v1 once execution begins.
 10. Benchmark infrastructure must remain independently versioned and must not use ArgOS-generated scores as authoritative benchmark results.
 
+## Active delivery checkpoint — 2026-12-03
+
+Status: ARG FUNCTIONAL V1 IN PROGRESS / CURRENT PR #143 CI MIXED / NOT MERGED / NOT DEPLOYED
+
+The December 1 exact-head certification record remains preserved at:
+`docs/ARG_FUNCTIONAL_V1_CERTIFICATION_2026-12-01.md`
+
+The current source-state delta is recorded in:
+`docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-03.md`
+
+The December 1 certification head `651932b429fc5b16e79ae2445e8d92cf1a4bf9c4` passed all four recorded workflows. The current Arg PR #143 branch has since advanced to `8595c9460eee7a02466d1cc88c932b3a762fce70`; two workflows pass and two fail on that newer head. Do not carry the December 1 all-green status forward as current certification.
+
+ArgCore 008 and accepted architectures remain frozen. No production migration, external deployment, paid provider call, or production mutation is authorized by this status.
+
 ## Current next gate
 
-Implement and independently validate the ArgOS Governance Benchmark harness and standardized adapter contract without modifying the frozen ArgOS governance boundary.
+Follow the ordered execution register in `docs/ARG_NEXT_MILESTONES_2026-12-02.md`.
 
-The benchmark harness must first establish its own correctness before consequential failure experiments begin.
+- **M1 — 7S Simulation:** interface audit is complete per the operator's latest direction. Next is the narrow ARG-side adapter, followed by exact-boundary integration and durable evidence. Preserve the frozen foundations and fail-closed controls.
+- **M2 — ARG Functional v1:** inspect and resolve the two failing exact-head workflows on PR #143 at `8595c9460eee7a02466d1cc88c932b3a762fce70`; rerun all required workflows on the resulting exact head. The December 1 all-green evidence remains historical, not a substitute for current-head CI.
+- **M3 — Independent review and acceptance:** perform the independent review and physical-device acceptance only after the exact candidate and its evidence are stable. Browser emulation is not physical-device proof.
+- **M4 — Paper-only proving ground:** proceed in parallel within its existing paper-only and no-spending boundaries.
 
-The required workload order is:
-`WL-01 → WL-02 → WL-03 → WL-04 → WL-05 → WL-06 → WL-07`
-
-After harness validation, proceed to baseline execution, native ArgOS execution, governed integrations, repetition, analysis, independent reproduction, and final reporting according to the frozen v1 sequence.
+The current operator sequencing update takes precedence over older milestone wording where it records later progress. The Governance Benchmark remains a preserved secondary track until the active certification gates are complete or the operator selects it.
 
 ## Evidence hierarchy
 
