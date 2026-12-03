@@ -1,7 +1,7 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-09-15
+Last Updated: 2026-12-03
 
 ## Identity
 
@@ -118,3 +118,19 @@ Current frozen canonical implementation > verified repository state > documented
 ## Housekeeping rule
 
 After every meaningful engineering transition, update this file's `Last Updated` field and the affected state sections. A stale master state is itself a continuity defect.
+
+
+## Engineering decision and implementation continuity — 2026-12-03
+
+The durable engineering intake and execution lifecycle is maintained in `docs/ENGINEERING_DECISION_AND_IMPLEMENTATION_LEDGER.md` (if/when published as a standalone record). Until then, apply this operating contract:
+
+1. Capture substantive discoveries and decisions from conversations in the active milestone register or a linked Opportunity Ticket.
+2. Classify each as ACTIVE REPAIR, ACCEPTED IMPLEMENTATION, OPPORTUNITY/DEFERRED, REJECTED/SUPERSEDED, or UNVERIFIED.
+3. Record authorization, repository/branch, acceptance criterion, test/evidence requirement and re-entry condition before implementation.
+4. Implement only within the authorized scope; record commit and changed paths.
+5. Verify against the exact commit; retain test/CI/review evidence and disposition every finding.
+6. Briefings must distinguish captured, authorized, implemented, tested, CI-verified, integrated, deployed and proven work, and state what is queued versus active.
+
+Conversation history is not automatically implementation. Durable decisions and useful ideas must be captured so they remain discoverable; deferred work is revisited when its re-entry condition is met or the priority changes.
+
+Current engineering priority: ARG Functional v1 certification. See `docs/ARG_NEXT_MILESTONES_2026-12-02.md` for the active milestone register.
