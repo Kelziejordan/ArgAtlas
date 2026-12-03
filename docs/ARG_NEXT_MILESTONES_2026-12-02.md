@@ -1,19 +1,19 @@
-# ARG Next Milestones — 2026-12-02
+# ARG Next Milestones — 2026-12-03
 
 Status: ACTIVE EXECUTION REGISTER
-Operating mode: TWO PARALLEL TRACKS
+Operating mode: EVIDENCE-DRIVEN ENGINEERING
 Architecture: FROZEN
 ArgCore 008: FROZEN
 Production / deployment / spending: FROZEN
 
 ## Objective
 
-Keep the main ARG system moving toward full functional certification while independently bringing up the smallest commercial proving ground. Complete existing work through evidence-backed integration; do not restart, redesign or expand scope without a demonstrated need.
+Complete ARG Functional v1 certification through bounded, evidence-backed integration. Preserve accepted implementation. Do not restart, redesign or expand scope without a demonstrated need and explicit authorization.
 
 ## Execution lanes
 
-- Track A — Main ARG: primary engineering and certification track.
-- Track B — Commercial proving ground: parallel, paper-only delivery track.
+- Track A — ARG Functional v1: primary engineering and certification track.
+- Track B — Commercial proving ground: separate, paper-only delivery track.
 - 7S Simulation: a bounded subsystem completion lane within Track A. Its isolated implementation can progress without claiming live autonomous repair.
 
 Tracks may share verified foundations but must not share unverified state or destabilize one another.
@@ -42,7 +42,7 @@ Acceptance:
 - Denial, unknown action/target, TCS failure, replay and post-repair validation failure block repair/promotion.
 - Explicitly report SIMULATION; no live self-healing claim.
 
-### M2 — Close ARG Functional v1 recovery identity gap
+### M2 — Independent review and ARG Functional v1 certification
 
 Current candidate:
 - Arg PR #143, OPEN / DRAFT / UNMERGED.
@@ -64,7 +64,7 @@ Acceptance:
 - Ambiguous provider outcomes do not cause duplicate external effects.
 - Exact-head CI and retained evidence pass.
 
-### M3 — Independent review and ARG Functional v1 certification
+### M3 — Paper-only commercial proving ground
 
 Next work:
 1. Obtain an independent second-AI/code review of the exact candidate head.
@@ -80,7 +80,7 @@ Acceptance:
 - Explicit exclusions remain documented.
 - No production/deployment authorization is implied.
 
-### M4 — Bring up the paper-only commercial proving ground (parallel)
+### M4 — Complete paper-trading lifecycle
 
 Current candidate:
 - Trading PR #18: OPEN / DRAFT / UNMERGED.
@@ -104,7 +104,7 @@ Acceptance:
 - Phone-local dashboard opens and renders retained historical evidence.
 - No exchange credentials, real-money orders, public endpoint, Supabase migration or Vercel deployment.
 
-### M5 — Prove a complete paper-trading lifecycle
+### M5 — Integrated ARG assembly and certification
 
 Next work:
 1. Exercise strategy decision, risk gates, proposal, paper order, fill/partial-fill handling, accounting and shutdown using the existing paper broker.
@@ -142,12 +142,12 @@ Acceptance:
 - M5 follows the M4 phone/dashboard bring-up and may proceed independently of final ARG certification.
 - M6 is the integration closeout after the preceding required evidence is available.
 
-No milestone authorizes production deployment, live trading, paid provider usage, protected merge, production migration, secret change or architecture expansion.
+No milestone authorizes protected merge, production activation, external deployment, paid provider usage, production migration, secret changes, real-money trading or architecture expansion.
 
 ## Current controls
 
 - ArgCore 008 and accepted architecture remain frozen.
-- Vercel Preview disablement remains UNVERIFIED; no new Arg runtime branch pushes until independently verified.
+- Hosting-provider selection, account inspection and deployment configuration are outside the current ARG Functional v1 scope. Do not investigate or reference a hosting platform unless the user explicitly reopens that requirement.
 - No production DB or migration changes.
 - No paid provider calls or cloud spending expansion.
 - No real-money trading or exchange credentials.
@@ -168,7 +168,7 @@ No milestone authorizes production deployment, live trading, paid provider usage
 
 SHIP: existing verified bounded capabilities and retained evidence.
 
-FREEZE: ArgCore 008, accepted architecture, production, deployment and spending.
+FREEZE: ArgCore 008, accepted architecture, production, external deployment and spending.
 
 IN PROGRESS: M1–M4, with M1 and M4 advancing in parallel; M5 follows the commercial dashboard bring-up; M6 is final integration/certification.
 
