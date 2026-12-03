@@ -1,7 +1,7 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-12-01
+Last Updated: 2026-12-03
 
 ## Identity
 
@@ -19,7 +19,7 @@ Knowledge Vault is the intended canonical knowledge substrate.
 The Multi-LLM Orchestrator is now infrastructure within the ecosystem, not the destination.
 VTM/CSRE, 7S/ARRE, Experience, DigitalHands, and application branches remain governed expansion boundaries and must be advanced only when evidence justifies them.
 
-The current active delivery direction is two parallel tracks: (A) complete ARG Functional v1 and verify the integrated ecosystem; (B) bring up the separate paper-trading application as a bounded commercial proving ground. Neither track may destabilize the other. The Governance Benchmark remains a preserved secondary track. The current PR inventory and disposition ledger is [ARG PR Portfolio Reconciliation — 2026-12-01](./docs/ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md). The parallel execution and bounded 7S simulation completion gate is [ARG Parallel Execution and 7S Simulation — 2026-12-01](./docs/ARG_PARALLEL_EXECUTION_AND_7S_SIMULATION_2026-12-01.md). The ordered execution plan is [ARG Next Milestones — 2026-12-02](./docs/ARG_NEXT_MILESTONES_2026-12-02.md); M1 (7S integration) and M4 (paper-trading evidence bridge) are the first parallel delivery milestones.
+The active delivery direction is governed by the current milestone register in `docs/ARG_NEXT_MILESTONES_2026-12-02.md`: Track A completes ARG Functional v1; Track B advances the separate paper-only commercial proving ground. M1 (7S Simulation) and M4 (paper-trading evidence bridge) may proceed in parallel. Neither track may destabilize the other.
 
 ## Current benchmark state
 
@@ -40,7 +40,7 @@ The benchmark is explicitly independent of ArgOS. The harness must not depend on
 The required scientific sequence is:
 `IMPLEMENT → VALIDATE HARNESS → BASELINE → GOVERN → MEASURE → REPRODUCE → ANALYZE → PUBLISH`
 
-The benchmark harness is a preserved secondary track, not the current immediate engineering gate while ARG Functional v1 certification remains active. Resume benchmark implementation only after the active certification gates are complete or the operator selects that track. The frozen ArgOS governance boundary is not to be modified to facilitate benchmark execution.
+When the preserved Governance Benchmark track is resumed, its next gate is implementation and validation of the independent harness and standardized adapter contract. It is not the current primary engineering gate while ARG Functional v1 certification is active. The frozen ArgOS governance boundary is not to be modified to facilitate benchmark execution.
 
 The benchmark's primary paired comparisons are:
 - Temporal baseline vs ArgOS + Temporal
@@ -102,45 +102,30 @@ H-094 is not the current engineering gate unless evidence shows that it blocks t
 9. Benchmark workload semantics, metric denominators, evidence requirements, failure budget, and acceptance criteria are immutable for v1 once execution begins.
 10. Benchmark infrastructure must remain independently versioned and must not use ArgOS-generated scores as authoritative benchmark results.
 
-## Active delivery checkpoint — ARG Functional v1
+## Active delivery checkpoint — 2026-12-03
 
-Status: BOUNDED E2E CI-VERIFIED / FULL CERTIFICATION IN PROGRESS / DRAFT PR / NOT MERGED / NOT DEPLOYED
+Status: ARG FUNCTIONAL V1 IN PROGRESS / CURRENT PR #143 CI MIXED / NOT MERGED / NOT DEPLOYED
 
-The current implementation and evidence checkpoint is:
+The December 1 exact-head certification record remains preserved at:
 `docs/ARG_FUNCTIONAL_V1_CERTIFICATION_2026-12-01.md`
 
-The 2026-11-26 checkpoint remains immutable historical evidence.
+The current source-state delta is recorded in:
+`docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-03.md`
 
-Canonical Arg repository:
-`Kelziejordan/Arg`
+The December 1 certification head `651932b429fc5b16e79ae2445e8d92cf1a4bf9c4` passed all four recorded workflows. The current Arg PR #143 branch has since advanced to `8595c9460eee7a02466d1cc88c932b3a762fce70`; two workflows pass and two fail on that newer head. Do not carry the December 1 all-green status forward as current certification.
 
-Main baseline:
-`9158fdec5f7cad33727b443dcb110ed958b8ab6f`
-
-Working branch:
-`work/arg-functional-v1-persistence-001`
-
-Exact CI-verified head:
-`651932b429fc5b16e79ae2445e8d92cf1a4bf9c4`
-
-Draft PR:
-https://github.com/Kelziejordan/Arg/pull/143
-
-All four exact-head CI workflows passed. The 390x844 Playwright Companion flow, explicit approval, Governor/ArgCore 008 admission, real browser actuation, PostgreSQL TCS + Knowledge Vault persistence, replay rejection and fresh-process evidence verification are CI-verified. Exact-head artifacts are retained. This is bounded CI proof, not full production certification.
-
-Open proof boundaries: physical-device acceptance, live provider/economic-gate integration, general multi-node DAG scheduling, in-flight workflow resume, and independent second-AI cross-audit. The generic execute route remains fail-closed. ArgCore 008 and both accepted architectures remain frozen. No production migration, deployment, or protected merge occurred.
-
-PR #143 remains draft and unmerged pending independent review and explicit operator merge authorization.
+ArgCore 008 and accepted architectures remain frozen. No production migration, external deployment, paid provider call, or production mutation is authorized by this status.
 
 ## Current next gate
 
-1. Obtain the independent second-AI cross-audit of PR #143 at exact head `651932b429fc5b16e79ae2445e8d92cf1a4bf9c4`.
-2. Close only evidence-backed findings within the existing scope.
-3. Perform physical phone acceptance through an explicitly authorized non-production path; no deployment or Preview activation is implied.
-4. Decide whether general DAG scheduling and in-flight workflow resume are v1 requirements or separately deferred capabilities.
-5. Merge only after review and explicit operator authorization; post-merge verification and production migration/deployment remain separate gates.
-6. After ARG Functional v1 is shipped, the next user-selected milestone is LinkedIn profile and professional positioning.
-7. Resume the independent Governance Benchmark harness as a preserved secondary track when selected; do not let it displace the current completion objective.
+Follow the ordered execution register in `docs/ARG_NEXT_MILESTONES_2026-12-02.md`.
+
+- **M1 — 7S Simulation:** interface audit is complete per the operator's latest direction. Next is the narrow ARG-side adapter, followed by exact-boundary integration and durable evidence. Preserve the frozen foundations and fail-closed controls.
+- **M2 — ARG Functional v1:** inspect and resolve the two failing exact-head workflows on PR #143 at `8595c9460eee7a02466d1cc88c932b3a762fce70`; rerun all required workflows on the resulting exact head. The December 1 all-green evidence remains historical, not a substitute for current-head CI.
+- **M3 — Independent review and acceptance:** perform the independent review and physical-device acceptance only after the exact candidate and its evidence are stable. Browser emulation is not physical-device proof.
+- **M4 — Paper-only proving ground:** proceed in parallel within its existing paper-only and no-spending boundaries.
+
+The current operator sequencing update takes precedence over older milestone wording where it records later progress. The Governance Benchmark remains a preserved secondary track until the active certification gates are complete or the operator selects it.
 
 ## Evidence hierarchy
 
@@ -149,3 +134,19 @@ Current frozen canonical implementation > verified repository state > documented
 ## Housekeeping rule
 
 After every meaningful engineering transition, update this file's `Last Updated` field and the affected state sections. A stale master state is itself a continuity defect.
+
+
+## Engineering decision and implementation continuity — 2026-12-03
+
+The durable engineering intake and execution lifecycle is governed by this operating contract:
+
+1. Capture substantive discoveries and decisions from conversations in the active milestone register or a linked Opportunity Ticket.
+2. Classify each as ACTIVE REPAIR, ACCEPTED IMPLEMENTATION, OPPORTUNITY/DEFERRED, REJECTED/SUPERSEDED, or UNVERIFIED.
+3. Record authorization, repository/branch, acceptance criterion, test/evidence requirement and re-entry condition before implementation.
+4. Implement only within the authorized scope; record commit and changed paths.
+5. Verify against the exact commit; retain test/CI/review evidence and disposition every finding.
+6. Briefings must distinguish captured, authorized, implemented, tested, CI-verified, integrated, deployed and proven work, and state what is queued versus active.
+
+Conversation history is not automatically implementation. Durable decisions and useful ideas must be captured so they remain discoverable; deferred work is revisited when its re-entry condition is met or the priority changes.
+
+Current engineering priority: ARG Functional v1 certification. See `docs/ARG_NEXT_MILESTONES_2026-12-02.md` for the active milestone register.

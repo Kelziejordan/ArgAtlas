@@ -26,7 +26,7 @@ Frozen boundaries:
 - ArgCore 008 remains frozen.
 - Architecture remains frozen.
 - PR #140 remains draft and unmerged.
-- Vercel configuration, deployment, and production remain frozen.
+- Production activation and external deployment are not part of this PR's acceptance scope.
 - No merge, deployment, production activation, or architecture expansion is authorized by this reconciliation.
 
 ## Accepted work carried forward
@@ -41,7 +41,7 @@ The following evidence is inherited from the exact PR head and its recorded CI/r
 - Companion bootstrap integration exercised the Companion-to-orchestrator-to-ArgCore 008-to-PostgreSQL TCS path, explicit approval, bounded local execution, replay hold, and fresh-process recovery.
 - Companion PostgreSQL end-to-end test exercised the UI, explicit approval, governed read-only Playwright action, durable PostgreSQL TCS, replay rejection, and fresh-process evidence verification.
 - The recorded end-to-end run persisted nine ordered TCS events and independently read them in a fresh process.
-- Exact-head Preview evidence recorded a successful read-only Chromium workflow and valid nine-event TCS hash chain. This is historical Preview evidence only; it does not authorize further Preview or Production activity and does not prove Vercel Preview deployments are disabled.
+- Exact-head Preview evidence recorded a successful read-only Chromium workflow and valid nine-event TCS hash chain. This is historical Preview evidence only; it does not authorize further Preview or Production activity and does not prove external deployment is disabled.
 - The CI workflow successfully installed its dependencies. This proves package access in that CI environment; local package access is not thereby proven.
 
 ## Proof boundaries and outstanding gates
@@ -54,7 +54,7 @@ The recorded isolated recovery limitation remains separate: ArgCore 008's accept
 - Integration test in this reconciliation: NOT RUN. Existing exact-head PostgreSQL and Companion integration CI evidence: PASS.
 - Disposable Neon branch: `pr140-integration-2026-11-09` (`br-broad-resonance-b8d567lu`) was previously created and observed READY. It is separate from the PostgreSQL 16 CI service container. No TCS test records were written to this Neon branch.
 - CI: exact-head PASS as listed above.
-- Deployment: no new deployment performed in this reconciliation. Previously recorded Preview evidence remains historical; Production remains untouched. Vercel stays frozen.
+- Deployment: no new deployment performed in this reconciliation. Previously recorded Preview evidence remains historical; Production remains untouched. 
 
 ## Invalidation triggers
 
@@ -62,7 +62,7 @@ Recheck only if the PR head or relevant test/workflow source changes, CI evidenc
 
 ## Next bounded action
 
-Resume from the current PR #140 acceptance-gate review using the existing exact-head evidence. Do not rerun the successful PostgreSQL integration suite merely to rediscover its result. Do not merge, deploy, alter Vercel, or modify ArgCore 008 without separate authorization.
+Resume from the current PR #140 acceptance-gate review using the existing exact-head evidence. Do not rerun the successful PostgreSQL integration suite merely to rediscover its result. Do not merge, activate production, or modify ArgCore 008 without separate authorization.
 
 ## Status
 

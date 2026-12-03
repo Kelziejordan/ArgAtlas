@@ -1,7 +1,18 @@
 # ArgAtlas Project State
 
-Date: 2026-12-01
-Status: CURRENT — BOUNDED ARG FUNCTIONAL V1 PATH CI-VERIFIED; FULL CERTIFICATION IN PROGRESS
+Date: 2026-12-03
+Status: CURRENT — ARG FUNCTIONAL V1 IN PROGRESS; LATEST PR #143 HEAD HAS MIXED CI
+
+## Current source-state update — 2026-12-03
+
+The December 1 exact-head certification snapshot remains immutable at [ARG Functional v1 Certification — 2026-12-01](./docs/ARG_FUNCTIONAL_V1_CERTIFICATION_2026-12-01.md). The live source delta is recorded in [ARG Functional v1 Status — 2026-12-03](./docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-03.md).
+
+- Arg main: `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- Arg PR #143 branch: `work/arg-functional-v1-persistence-001`.
+- Current PR #143 head: `8595c9460eee7a02466d1cc88c932b3a762fce70`.
+- Current-head workflows: Arg B1 Denial Boundary PASS; ArgOS Proof Spine PASS; ArgOS Memory Lifecycle FAIL; Arg Orchestration CI FAIL.
+- PR #143 remains OPEN / DRAFT / UNMERGED. Current main/branch comparison is 110 commits ahead and 2 behind, with mergeability reported false.
+- The earlier `651932b429fc5b16e79ae2445e8d92cf1a4bf9c4` four-workflow pass remains valid historical evidence only.
 
 ## Current project position
 
@@ -95,10 +106,10 @@ ARCHITECTURAL TARGET / END-TO-END IMPLEMENTATION REQUIRED.
 Canonical implementation repository:
 Kelziejordan/Arg
 
-Current Arg implementation baseline before this documentation reset:
+Historical Arg implementation baseline before the 2026-09-27 documentation reset:
 2ed9867219d7ae3a931a094f0f9931181ed6ffea
 
-Current Arg main head as reconciled on 2026-11-26:
+Historical Arg main head as reconciled on 2026-11-26:
 9158fdec5f7cad33727b443dcb110ed958b8ab6f
 
 Current Arg Functional v1 working branch:
@@ -169,18 +180,17 @@ Production status remains NOT DEPLOYED / NOT PROVEN IN PRODUCTION. The new migra
 
 ## Current checklist strategy
 
-The open and historical PR portfolio is reconciled in [ARG PR Portfolio Reconciliation — 2026-12-01](./ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md). Each PR must be integrated, superseded, deferred with a re-entry condition, or blocked with a specific reason; a green component test alone does not complete a PR.
+The historical PR inventory and dispositions remain preserved in [ARG PR Portfolio Reconciliation — 2026-12-01](./ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md). The ordered current work is in [ARG Next Milestones](./ARG_NEXT_MILESTONES_2026-12-02.md), whose current contents are dated 2026-12-03.
 
-1. Obtain an independent second-AI cross-audit of PR #143 at exact head `651932b429fc5b16e79ae2445e8d92cf1a4bf9c4`.
-2. Resolve only evidence-backed findings within the accepted scope.
-3. Perform physical phone acceptance through an explicitly authorized non-production path; no Preview or Production deployment is implied.
-4. Decide whether general DAG scheduling and in-flight workflow resume are v1 requirements or separately deferred capabilities.
-5. Merge only with explicit operator authorization, then run post-merge verification.
-6. Keep production migration and deployment separate and explicitly authorized.
-5. After ARG Functional v1 is shipped, proceed to the next user-selected milestone: LinkedIn profile and professional positioning.
-6. Preserve the Governance Benchmark, VTM, ACL-001, and remaining lifecycle gates as separate tracks. Reopen them only when the active objective requires them or the user selects them.
+1. M1: interface audit complete per the operator's latest direction; implement the narrow ARG-side adapter and prove its bounded integration.
+2. M2: inspect and repair the two failing exact-head workflows on PR #143; obtain all required green exact-head evidence.
+3. Complete the independent second-AI cross-audit and disposition every finding.
+4. Perform physical phone acceptance through an explicitly authorized non-production path.
+5. Decide whether general DAG scheduling and in-flight workflow resume are v1 requirements or explicitly deferred capabilities.
+6. Merge only with explicit operator authorization, then perform post-merge verification.
+7. Keep production migration and external deployment separate and explicitly authorized.
+ 
 
-Do not rebuild accepted foundations or expand scope because an adjacent improvement is discoverable. Vercel Preview automation remains FROZEN and the previewDeploymentsDisabled setting remains UNVERIFIED because current project metadata does not expose that field. Read-only deployment queries returned no deployments for branches #142, #143, or #144; this does not prove automatic Preview deployment is disabled. Do not push further ARG branch commits or trigger Preview/Production until the disable setting is independently verified.
 ## Evidence hierarchy
 
 Current executable implementation and CI evidence
