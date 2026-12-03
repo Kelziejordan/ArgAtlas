@@ -122,7 +122,7 @@ After every meaningful engineering transition, update this file's `Last Updated`
 
 ## Engineering decision and implementation continuity — 2026-12-03
 
-The durable engineering intake and execution lifecycle is maintained in `docs/ENGINEERING_DECISION_AND_IMPLEMENTATION_LEDGER.md` (if/when published as a standalone record). Until then, apply this operating contract:
+The durable engineering intake and execution lifecycle is governed by this operating contract:
 
 1. Capture substantive discoveries and decisions from conversations in the active milestone register or a linked Opportunity Ticket.
 2. Classify each as ACTIVE REPAIR, ACCEPTED IMPLEMENTATION, OPPORTUNITY/DEFERRED, REJECTED/SUPERSEDED, or UNVERIFIED.
