@@ -24,24 +24,33 @@ Tracks may share verified foundations but must not share unverified state or des
 
 Current baseline:
 - Standalone package `ARG_7S_Simulation_v1.zip`, SHA-256 `a8ec28596babfd2ed8e4862ae013e2f41e24c9f7401c3b2237a6f350f4cbe8f5`.
-- Strict TypeScript build PASS; isolated tests 9/9 PASS.
-- IMPLEMENTED / TESTED in isolation only.
-- Not integrated into historical ArgosEvolved or active Arg. Default trace is in-memory; run-ID registry is process-local.
+- Original strict TypeScript build and isolated tests: PASS, 9/9; archive remains unchanged.
+- Active ARG integration candidate: PR [#145](https://github.com/Kelziejordan/Arg/pull/145), OPEN / DRAFT / UNMERGED.
+- Branch: `feat/arg-7s-simulation-integration-v1`.
+- Exact candidate head: `38a80496c3a617c86c828e492f6e20ab5c0d2775`; base: active ARG main `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- ArgCore 008 and PostgreSQL TCS are consumed without modifying ArgCore or adding a migration.
+- Actual fixture patch runs inside the ArgCore 008 governed executor; an inert fixture provider descriptor satisfies the request contract and is never invoked.
+- Canonical PostgreSQL claim precedes execution; durable 7S stages and ArgCore lifecycle events are appended; failure restores the fixture baseline.
+- Candidate-only lineage evidence is persisted in TCS. This is simulation evidence, not promotion of a live LEO node or stable lineage.
+- Exact-head CI PASS:
+  - Arg Orchestration CI run `47215815351` — both orchestration regression and PostgreSQL TCS jobs PASS; M1 adapter and PostgreSQL restart/replay steps PASS.
+  - ArgOS Memory Lifecycle run `47215815328` — PASS.
+  - ArgOS Proof Spine run `47215815610` — PASS.
+  - Arg B1 Denial Boundary run `47215815272` — PASS.
+- PostgreSQL M1 test verifies ordered stage history, terminal claim status, complete journal hash chain, fresh-process read and replay rejection.
 
-Next work:
-1. Reconcile package interfaces against exact historical VCE, ARRE, Governor, LEO and TCS contracts.
-2. Select the intended active ARG integration boundary; do not mutate ArgCore 008 or reopen architecture.
-3. Replace the staged `simulate-7s-healing` route with a real invocation of the bounded simulation service only after the route's current repository/branch is reconciled.
-4. Replace direct VCE state assignment in ValidationRun Test 6 with the actual ARRE apply path or a dedicated simulation adapter.
-5. Make evidence durable and restart-verifiable before applying or promoting any simulated repair.
-6. Preserve fail-closed behavior, one repair attempt, strict action allowlist, baseline rollback and no external mutation.
+Remaining work:
+1. Obtain independent review of PR #145 at the exact head; disposition all findings with evidence.
+2. Reconcile the active ARG adapter's candidate-only TCS evidence semantics against the M1 acceptance register; do not claim live LEO promotion.
+3. Preserve the original standalone package and its 9/9 tests.
+4. Keep historical ArgosEvolved route cleanup separate. The staged `simulate-7s-healing` route and direct VCE assignment in ValidationRun Test 6 are in the historical ArgosEvolved repository, not active ARG. They were not modified by PR #145 and are deferred as a separate scope decision.
 
 Acceptance:
-- Actual VCE detection → ARRE plan → Governor authorization → isolated patch → VCE revalidation → durable TCS evidence → candidate-only lineage.
-- All nine existing isolated tests retained, plus integration and fresh-process restart tests.
-- Denial, unknown action/target, TCS failure, replay and post-repair validation failure block repair/promotion.
-- Explicitly report SIMULATION; no live self-healing claim.
-
+- Active ARG path: VCE detection → strict one-action ARRE proposal → ArgCore 008 admission → isolated fixture patch inside the governed executor → VCE revalidation → durable PostgreSQL TCS evidence → candidate-only lineage evidence.
+- Original nine isolated tests remain intact; active ARG adapter tests and fresh-process PostgreSQL restart/replay proof pass.
+- Denial, duplicate identity, TCS write failure before patch, TCS write failure after patch but before verification, and post-repair validation failure restore baseline and fail closed.
+- Explicitly report SIMULATION; no live self-healing or stable-promotion claim.
+- PR #145 independent review and acceptance remain outstanding before merge.
 ### M2 — Independent review and ARG Functional v1 certification
 
 Current candidate:
