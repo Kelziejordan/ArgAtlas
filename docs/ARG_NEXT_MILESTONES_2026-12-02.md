@@ -102,7 +102,7 @@ Acceptance:
 - Original journal and report pass full integrity verification.
 - Only the allowlisted sanitized summary is emitted.
 - Phone-local dashboard opens and renders retained historical evidence.
-- No exchange credentials, real-money orders, public endpoint, Supabase migration or Vercel deployment.
+- No exchange credentials, real-money orders, public endpoint or production migration.
 
 ### M5 — Integrated ARG assembly and certification
 
