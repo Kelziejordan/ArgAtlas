@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>ARG Intelligence v1</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#e8edf5;background:#101722;--panel:#192434;--muted:#9aabc0;--line:#2a3a4f;--green:#42c98a;--red:#ff7373;--amber:#f0bd58;--blue:#7eb8ff}
+*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1180px;margin-inline:auto}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(26px,5vw,40px);margin:6px 0}h2{font-size:17px;margin:0 0 14px}.sub{color:var(--muted);max-width:760px;line-height:1.5}.stamp{border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.metric{font-size:30px;font-weight:750;margin:8px 0 4px}.label{font-size:12px;color:var(--muted)}.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:currentColor}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}.neutral{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}.panel{margin-bottom:12px}.rows{display:grid;gap:10px}.rowitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border:0}.rowitem strong{font-size:13px}.rowitem small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}.pill{font-size:11px;padding:5px 8px;border-radius:99px;background:#26354a;white-space:nowrap}.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#29291f;border-radius:8px;color:#e8dfc6;font-size:13px;line-height:1.5}.foot{color:var(--muted);font-size:12px;line-height:1.6;margin:14px 2px}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:4px 7px;border-radius:7px}
+@media(max-width:800px){body{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="eyebrow">Read-only engineering intelligence · v1</div><h1>ARG Intelligence</h1><div class="sub">A source-linked snapshot of ARG engineering delivery and verification. It reports what GitHub evidence says; it does not authorize, execute, merge, deploy, or modify anything.</div></div>
+ <div class="stamp">SNAPSHOT · 2026-12-03<br>Source: GitHub Actions + ArgAtlas</div>
+</header>
+<section class="grid" aria-label="Key metrics">
+ <div class="card"><div class="label">Required workflows</div><div class="metric">4</div><div class="label">PR #143 current candidate</div></div>
+ <div class="card"><div class="label">Passing workflows</div><div class="metric good">2 / 4</div><div class="status good"><span class="dot"></span>Partial verification</div></div>
+ <div class="card"><div class="label">Failing workflows</div><div class="metric bad">2 / 4</div><div class="status bad"><span class="dot"></span>Certification blocked</div></div>
+ <div class="card"><div class="label">PR #143</div><div class="metric">OPEN</div><div class="status warn"><span class="dot"></span>Draft · unmerged</div></div>
+</section>
+<div class="notice"><strong>Current gate:</strong> ARG Functional v1 remains IN PROGRESS. Do not treat the earlier all-green December 1 commit as certification of the newer December 3 candidate.</div>
+<div class="layout" style="margin-top:12px">
+ <section class="panel">
+  <h2>Current CI evidence</h2>
+  <div class="rows">
+   <div class="rowitem"><div><strong>Arg B1 Denial Boundary</strong><small>Run #47158688735 · exact candidate head</small></div><span class="status good"><span class="dot"></span>PASS</span></div>
+   <div class="rowitem"><div><strong>ArgOS Proof Spine</strong><small>Run #47158688921 · exact candidate head</small></div><span class="status good"><span class="dot"></span>PASS</span></div>
+   <div class="rowitem"><div><strong>ArgOS Memory Lifecycle</strong><small>Run #47158688704 · regression suite failed</small></div><span class="status bad"><span class="dot"></span>FAIL</span></div>
+   <div class="rowitem"><div><strong>Arg Orchestration CI</strong><small>Run #47158688691 · Companion browser proof failed</small></div><span class="status bad"><span class="dot"></span>FAIL</span></div>
+  </div>
+  <p class="foot">Each run is linked to its original GitHub Actions record. Failure root causes are not inferred from the conclusion alone.</p>
+ </section>
+ <section class="panel">
+  <h2>Candidate identity</h2>
+  <div class="rows">
+   <div class="rowitem"><div><strong>Repository</strong><small><a href="https://github.com/Kelziejordan/Arg">Kelziejordan/Arg</a></small></div><span class="tag">Runtime</span></div>
+   <div class="rowitem"><div><strong>Pull request</strong><small><a href="https://github.com/Kelziejordan/Arg/pull/143">#143 · ARG Functional v1</a></small></div><span class="tag">Draft</span></div>
+   <div class="rowitem"><div><strong>Branch</strong><small>work/arg-functional-v1-persistence-001</small></div></div>
+   <div class="rowitem"><div><strong>Candidate SHA</strong><small><a href="https://github.com/Kelziejordan/Arg/commit/8595c9460eee7a02466d1cc88c932b3a762fce70"><code>8595c9460eee7a02466d1cc88c932b3a762fce70</code></a></small></div></div>
+   <div class="rowitem"><div><strong>Main SHA recorded in status</strong><small><a href="https://github.com/Kelziejordan/Arg/commit/d9e7525e43335d83c752eac614fe48d7a8863faf"><code>d9e7525e43335d83c752eac614fe48d7a8863faf</code></a></small></div></div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>Proof boundaries</h2>
+  <div class="rows">
+   <div class="rowitem"><div><strong>GitHub / CI</strong><small>Current candidate workflow results</small></div><span class="status good">AVAILABLE</span></div>
+   <div class="rowitem"><div><strong>Governance effectiveness</strong><small>Requires structured authorization/event aggregation</small></div><span class="status warn">NOT INSTRUMENTED</span></div>
+   <div class="rowitem"><div><strong>TCS telemetry</strong><small>Awaiting stable read interface and schema</small></div><span class="status neutral">DEFERRED</span></div>
+   <div class="rowitem"><div><strong>Agent telemetry</strong><small>Session, token, cost and outcome data not yet connected</small></div><span class="status neutral">DEFERRED</span></div>
+   <div class="rowitem"><div><strong>Production reliability / ROI</strong><small>No production or attributable revenue telemetry</small></div><span class="status neutral">NOT MEASURED</span></div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>Historical comparison</h2>
+  <div class="rowitem"><div><strong>December 1 candidate</strong><small><a href="https://github.com/Kelziejordan/Arg/commit/651932b429fc5b16e79ae2445e8d92cf1a4bf9c4">651932b429fc5b16e79ae2445e8d92cf1a4bf9c4</a></small></div><span class="status good">4 / 4 PASS</span></div>
+  <p class="foot">Historical evidence remains valid for that exact commit only. It does not transfer to the newer candidate SHA.</p>
+  <h2 style="margin-top:18px">Next evidence gates</h2>
+  <ol class="foot">
+   <li>Inspect logs and assertions for both failing runs.</li>
+   <li>Reconcile the two main commits absent from the PR branch.</li>
+   <li>Repair only demonstrated causes; rerun all four workflows on one exact head.</li>
+   <li>Complete independent review before merge consideration.</li>
+  </ol>
+ </section>
+</div>
+<footer class="foot">Data provenance: <a href="https://github.com/Kelziejordan/ArgAtlas/blob/main/docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-03.md">ArgAtlas current status record</a> and the linked GitHub Actions runs. Snapshot only; refresh by reconciling source records. No live polling, credentials, third-party scripts, telemetry writes, or external actions.</footer>
+</body>
+</html>
