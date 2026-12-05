@@ -1,7 +1,7 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-12-03
+Last Updated: 2026-12-05
 
 ## Identity
 
@@ -19,7 +19,7 @@ Knowledge Vault is the intended canonical knowledge substrate.
 The Multi-LLM Orchestrator is now infrastructure within the ecosystem, not the destination.
 VTM/CSRE, 7S/ARRE, Experience, DigitalHands, and application branches remain governed expansion boundaries and must be advanced only when evidence justifies them.
 
-The active delivery direction is governed by the current milestone register in `docs/ARG_NEXT_MILESTONES_2026-12-02.md`: Track A completes ARG Functional v1; Track B advances the separate paper-only commercial proving ground. M1 (7S Simulation) and M4 (paper-trading evidence bridge) may proceed in parallel. Neither track may destabilize the other.
+The active delivery order is governed by the 2026-12-05 operator sequencing decision recorded in `docs/ARG_NEXT_MILESTONES_2026-12-02.md`: complete ARG Functional v1 persistence in `Kelziejordan/Arg` first, then implement ArgQuant in that same primary ecosystem. ARG-X remains deferred. Earlier parallel-track wording in historical checkpoints is superseded for current execution.
 
 ## Current benchmark state
 
@@ -150,3 +150,53 @@ The durable engineering intake and execution lifecycle is governed by this opera
 Conversation history is not automatically implementation. Durable decisions and useful ideas must be captured so they remain discoverable; deferred work is revisited when its re-entry condition is met or the priority changes.
 
 Current engineering priority: ARG Functional v1 certification. See `docs/ARG_NEXT_MILESTONES_2026-12-02.md` for the active milestone register.
+
+
+## Operator sequencing decision — 2026-12-05
+
+Status: ACTIVE / AUTHORITATIVE CURRENT ORDER
+
+The operator has selected one active development repository and a sequential two-objective plan:
+
+1. **ARG Functional v1 persistence first.** Finish the existing ARG PR #143 work. Preserve its accepted implementation and retained evidence; do not rebuild it.
+2. **ArgQuant integration second.** Begin only after the ARG Functional v1 persistence objective is accepted. Integrate ArgQuant into the original ARG ecosystem through the existing governance, economic-control, TCS and ArgLearn boundaries. Establish source provenance and licensing before importing any implementation.
+
+**ARG-X is deferred.** Keep ARG-X and its experimental repositories separate and untouched until the main ARG objectives are complete or the operator explicitly changes priority.
+
+Operating constraints:
+- One active development repository and one active objective at a time.
+- ArgCore 008 and accepted architecture remain frozen.
+- No protected merge, production mutation, deployment, paid provider usage, cloud-spending expansion or real-money operation without explicit authorization.
+- Preserve accepted work and evidence; repair only demonstrated gaps.
+- Do not claim production behavior, automatic recovery resume, remote-provider exactly-once behavior or full lifecycle certification without exact evidence.
+
+### Live ARG reconciliation — 2026-12-05
+
+- ARG main: `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- PR #143 branch: `work/arg-functional-v1-persistence-001`.
+- PR #143 exact head: `e1823b1d010b314d5b7039b8adf874132df32d43`.
+- Comparison: 113 commits ahead, 0 behind; merge base is current main.
+- PR state: OPEN / DRAFT / UNMERGED.
+- Four required workflows passed on the exact head: Orchestration CI, Memory Lifecycle, Proof Spine and B1 Denial Boundary.
+- Three latest evidence artifacts are present and unexpired at reconciliation.
+- GitHub reports no submitted PR reviews or inline review threads.
+- No ARG source, branch, merge, deployment or production state was changed during this read-only reconciliation.
+
+### Recovery evidence qualification
+
+The PostgreSQL TCS adapter has a durable, identity-bound, single-use recovery-admission API. Its PostgreSQL integration test verifies mismatched identity rejection, competing admission rejection and duplicate rejection from a fresh process.
+
+The separate ArgCore 008 diagnostic is not an integrated TCS-to-ArgCore recovery test. The exact-head log reports that the real interrupted TCS intent contains an executionId. The diagnostic then uses a synthetic recovery identity and supplies the effect action where ArgCore 008 expects the governance action; its explanatory text incorrectly says the TCS intent lacks executionId. The diagnostic's isolated fresh-process control shows that ArgCore's in-memory recovery-authority set alone is not durable across processes.
+
+Therefore:
+- TCS durable recovery admission: IMPLEMENTED / TESTED at its adapter boundary.
+- Integrated ArgCore 008 authorization bound to the actual TCS intent and durable admission: NOT PROVEN.
+- Automatic resume or replay after an ambiguous external effect: NOT IMPLEMENTED and remains fail-closed.
+
+Next justified gate: implement and test the narrow ARG-side bridge from the actual TCS intent to the existing frozen ArgCore 008 recovery authority and durable TCS admission. Do not modify ArgCore 008 and do not invoke a provider or resume an ambiguous external effect.
+
+### ArgQuant gate
+
+ArgQuant remains QUEUED / NOT STARTED. Its integration must not begin until PR #143 has completed its acceptance gate. Use a separate ARG feature branch, preserve existing ARG governance authority, enforce the economic gate, persist evidence through the existing TCS, and feed verified outcomes to ArgLearn. ARG-X is not an integration target for this phase.
+
+Operating rule: SHIP → FREEZE → PROVE → EXPAND.
