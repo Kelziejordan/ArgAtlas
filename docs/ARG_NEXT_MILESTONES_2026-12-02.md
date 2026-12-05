@@ -1,6 +1,44 @@
-# ARG Next Milestones — 2026-12-03
+# ARG Next Milestones — 2026-12-05
 
-Status: ACTIVE EXECUTION REGISTER
+Status: ACTIVE SEQUENTIAL EXECUTION REGISTER
+
+## Operator sequencing decision — 2026-12-05 (supersedes prior parallel-track order)
+
+The active plan is one development repository at a time, with two sequential objectives:
+
+1. **ARG Functional v1 persistence — ACTIVE / FIRST.** Finish the existing PR #143 implementation. Preserve accepted work; do not rebuild it. Complete exact-head evidence, close the actual TCS-to-ArgCore 008 recovery-admission binding gap, obtain independent review, and complete the agreed acceptance gate.
+2. **ArgQuant integration — QUEUED / SECOND.** Start only after ARG Functional v1 persistence is accepted. Implement ArgQuant inside the original `Kelziejordan/Arg` ecosystem on a separate feature branch, using existing governance, economic controls, TCS and ArgLearn. Establish provenance/licensing before importing source.
+3. **ARG-X — DEFERRED.** Keep the experimental ecosystem separate and untouched until both main ARG objectives are complete or priorities are explicitly changed.
+
+No parallel development across repositories or unrelated tracks while these two objectives are active. Earlier M1–M6 material below is preserved as backlog and historical context; its previous parallel execution order is superseded by this decision.
+
+ArgCore 008, accepted architecture, production, deployment and spending remain frozen. No protected merge, production mutation, deployment, paid provider use, cloud-spending expansion or real-money operation is authorized.
+
+## Current PR #143 checkpoint — 2026-12-05
+
+- ARG main: `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- PR #143 branch: `work/arg-functional-v1-persistence-001`.
+- Exact head: `e1823b1d010b314d5b7039b8adf874132df32d43`.
+- PR: OPEN / DRAFT / UNMERGED; 113 commits ahead, 0 behind.
+- Four required workflows passed on this exact head; latest evidence artifacts are retained and unexpired.
+- No submitted GitHub reviews or inline review threads.
+- PostgreSQL recovery admission is IMPLEMENTED / TESTED at the adapter boundary. Its binding to the actual interrupted TCS intent through ArgCore 008 is NOT PROVEN. The current diagnostic's explanatory text is inaccurate: the TCS intent does contain executionId; the diagnostic uses a synthetic recovery identity and mismatched action.
+- Next repair boundary: narrow ARG-side bridge from actual TCS intent identity to frozen ArgCore 008 authorization and durable TCS single-use admission. No provider replay or automatic resume of ambiguous external effects.
+
+## ArgQuant acceptance direction
+
+- Preserve ArgQuant's existing capabilities; do not rebuild it.
+- Verify source origin, exact version/commit, ownership and dependency licenses before importing implementation.
+- Keep ArgQuant as an intelligence/domain layer; ARG Governor remains the sole execution authority.
+- Route consequential work through existing economic controls and explicit approval.
+- Persist decisions and outcomes through existing TCS; promote only verified learning through ArgLearn.
+- First integration tests use deterministic fixtures only: no paid provider calls, external effects or real-money operations.
+
+## Operating sequence
+
+SHIP → FREEZE → PROVE → EXPAND.
+
+
 Operating mode: EVIDENCE-DRIVEN ENGINEERING
 Architecture: FROZEN
 ArgCore 008: FROZEN
@@ -136,11 +174,7 @@ Acceptance:
 
 ## Gate order and concurrency
 
-- M1 and M4 may proceed concurrently.
-- M2 begins immediately after M1's initial interface reconciliation; it does not wait for the commercial track.
-- M3 reviews the resulting exact candidate after M1/M2 evidence is stable.
-- M5 follows the M4 phone/dashboard bring-up and may proceed independently of final ARG certification.
-- M6 is the integration closeout after the preceding required evidence is available.
+The previous parallel gate order is superseded by the 2026-12-05 operator sequencing decision at the top of this register. ARG Functional v1 persistence is the only active engineering objective. ArgQuant follows after acceptance. ARG-X and other preserved tracks remain queued/deferred; do not run them in parallel with the active objective.
 
 No milestone authorizes protected merge, production activation, external deployment, paid provider usage, production migration, secret changes, real-money trading or architecture expansion.
 
@@ -170,7 +204,7 @@ SHIP: existing verified bounded capabilities and retained evidence.
 
 FREEZE: ArgCore 008, accepted architecture, production, external deployment and spending.
 
-IN PROGRESS: M1–M4, with M1 and M4 advancing in parallel; M5 follows the commercial dashboard bring-up; M6 is final integration/certification.
+IN PROGRESS: ARG Functional v1 persistence (PR #143) first. ArgQuant is queued second. ARG-X is deferred. Other preserved milestones remain backlog until the operator reorders them.
 
 DEFER: live autonomous repair, real-money trading, broad architecture expansion and ARG-X integration.
 
