@@ -102,7 +102,7 @@ H-094 is not the current engineering gate unless evidence shows that it blocks t
 9. Benchmark workload semantics, metric denominators, evidence requirements, failure budget, and acceptance criteria are immutable for v1 once execution begins.
 10. Benchmark infrastructure must remain independently versioned and must not use ArgOS-generated scores as authoritative benchmark results.
 
-## Active delivery checkpoint — 2026-12-03
+## Historical delivery checkpoint — 2026-12-03 (superseded by the 2026-12-05 operator sequencing and live reconciliation)
 
 Status: ARG FUNCTIONAL V1 IN PROGRESS / CURRENT PR #143 CI MIXED / NOT MERGED / NOT DEPLOYED
 
@@ -170,30 +170,39 @@ Operating constraints:
 - Preserve accepted work and evidence; repair only demonstrated gaps.
 - Do not claim production behavior, automatic recovery resume, remote-provider exactly-once behavior or full lifecycle certification without exact evidence.
 
-### Live ARG reconciliation — 2026-12-05
+### Live ARG reconciliation — 2026-12-05 (post-repair)
 
 - ARG main: `d9e7525e43335d83c752eac614fe48d7a8863faf`.
 - PR #143 branch: `work/arg-functional-v1-persistence-001`.
-- PR #143 exact head: `e1823b1d010b314d5b7039b8adf874132df32d43`.
-- Comparison: 113 commits ahead, 0 behind; merge base is current main.
-- PR state: OPEN / DRAFT / UNMERGED.
-- Four required workflows passed on the exact head: Orchestration CI, Memory Lifecycle, Proof Spine and B1 Denial Boundary.
-- Three latest evidence artifacts are present and unexpired at reconciliation.
-- GitHub reports no submitted PR reviews or inline review threads.
-- No ARG source, branch, merge, deployment or production state was changed during this read-only reconciliation.
+- Exact candidate head: `c62703350d3959a03050820c11c238f4fea9b388`.
+- Comparison: 126 commits ahead, 0 behind; merge base is current main.
+- PR #143: OPEN / DRAFT / UNMERGED; 61 changed files.
+- All four required workflows passed on this exact head:
+  - Orchestration CI run `47592480771`.
+  - Memory Lifecycle run `47592480727`.
+  - Proof Spine run `47592480742`.
+  - B1 Denial Boundary run `47592480713`.
+- Retained exact-head artifacts: Companion PostgreSQL `15963441676`; DigitalHands `15962869665`; Proof Spine `15963535753`. All were unexpired at reconciliation.
+- No submitted GitHub reviews or inline review threads.
+- ArgCore 008 and accepted architecture remain untouched and frozen. No merge, deployment, production mutation, paid provider call or spending occurred.
 
-### Recovery evidence qualification
+### Recovery evidence qualification — post-repair
 
-The PostgreSQL TCS adapter has a durable, identity-bound, single-use recovery-admission API. Its PostgreSQL integration test verifies mismatched identity rejection, competing admission rejection and duplicate rejection from a fresh process.
+ARG now contains `src/tcs/argcore-recovery-admission.js`, a narrow bridge that:
+- Reads the actual correlated TCS journal and requires exactly one matching durable `EXECUTION_INTENT`.
+- Enforces canonical taskId/correlationId execution identity and binds principal, governance action, effect action, resource and actual TCS source event IDs.
+- Uses frozen ArgCore 008 recovery authorization with `intelligence.execute` as the governance action while preserving the external effect action separately.
+- Persists ArgCore authorization metadata, recovery-state integrity/provenance and the durable single-use TCS admission.
+- Does not return execution permission, invoke a provider or call `resumeGovernedLifecycle`. Ambiguous external effects remain blocked.
 
-The separate ArgCore 008 diagnostic is not an integrated TCS-to-ArgCore recovery test. The exact-head log reports that the real interrupted TCS intent contains an executionId. The diagnostic then uses a synthetic recovery identity and supplies the effect action where ArgCore 008 expects the governance action; its explanatory text incorrectly says the TCS intent lacks executionId. The diagnostic's isolated fresh-process control shows that ArgCore's in-memory recovery-authority set alone is not durable across processes.
+Status:
+- PostgreSQL durable recovery admission: IMPLEMENTED / TESTED.
+- ARG-side actual-TCS-to-ArgCore 008 authorization/admission bridge: IMPLEMENTED / TESTED / CI-VERIFIED on exact head `c62703350d3959a03050820c11c238f4fea9b388`.
+- Fresh-process replay denial through the bridge: TESTED in file-backed and PostgreSQL integration.
+- Automatic resume or replay after an ambiguous external effect: NOT IMPLEMENTED; fail-closed behavior remains.
+- Caller-provided interruption context remains an input boundary; this bridge is authorization/admission evidence, not proof of automatic recovery or remote-provider exactly-once behavior.
 
-Therefore:
-- TCS durable recovery admission: IMPLEMENTED / TESTED at its adapter boundary.
-- Integrated ArgCore 008 authorization bound to the actual TCS intent and durable admission: NOT PROVEN.
-- Automatic resume or replay after an ambiguous external effect: NOT IMPLEMENTED and remains fail-closed.
-
-Next justified gate: implement and test the narrow ARG-side bridge from the actual TCS intent to the existing frozen ArgCore 008 recovery authority and durable TCS admission. Do not modify ArgCore 008 and do not invoke a provider or resume an ambiguous external effect.
+Next justified gate: obtain an independent second-AI review of exact head `c62703350d3959a03050820c11c238f4fea9b388`, reconcile every finding, and complete the remaining agreed acceptance criteria. Do not modify ArgCore 008 or invoke a provider / resume an ambiguous external effect.
 
 ### ArgQuant gate
 
