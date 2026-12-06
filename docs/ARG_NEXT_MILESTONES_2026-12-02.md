@@ -30,7 +30,7 @@ ArgCore 008, accepted architecture, production, deployment and spending remain f
   - DigitalHands: artifact `15962869665`, 49,763 bytes.
   - Proof Spine: artifact `15963535753`, 1,245 bytes.
 - No submitted GitHub reviews or inline review threads; independent second-AI review remains outstanding.
-- ARG-side recovery bridge now binds the actual TCS EXECUTION_INTENT, canonical execution identity, principal, governance action, effect action, resource and source-event IDs to frozen ArgCore 008 authorization and durable single-use TCS admission.
+- ARG-side recovery-admission adapter is IMPLEMENTED / TESTED / CI-VERIFIED for binding actual TCS EXECUTION_INTENT identity and source-event IDs to frozen ArgCore 008 authorization and durable single-use TCS admission. Operational runtime invocation, authoritative interruption evidence, and binding to a persisted Governor decision/approval remain NOT PROVEN.
 - The bridge persists ArgCore recovery provenance/integrity and denies synthetic, mismatched, missing-source, already-verified and replay attempts.
 - Ambiguous external effects remain BLOCKED. The bridge returns no execution permission and never invokes a provider or automatic resume.
 - ArgCore 008 and accepted architecture remain untouched. No merge, deployment, production mutation, provider call or spending occurred.
@@ -42,6 +42,15 @@ ArgCore 008, accepted architecture, production, deployment and spending remain f
 - The bridge consumes an explicitly supplied interrupted-lifecycle context; caller-side interruption truth remains an input boundary.
 - Remote-provider exactly-once behavior, automatic in-flight resume, physical-device acceptance, Companion planning-provider economic preflight, production DB grants/RLS, production migration and deployment remain unproven / unauthorized.
 - PR #114 file-level disposition remains unverified and should be reopened only if the independent review demonstrates a relevant overlap.
+
+### Pre-review integration audit — 2026-12-06
+
+Read-only inspection of the exact candidate found:
+- The bridge module is imported by tests, but no call site was found in the inspected runtime entrypoints `api/arg-bootstrap.js`, `api/conversation.js`, `src/orchestration/orchestrator.js`, or `src/runtime/argcore-adapter.js`. Operational runtime recovery invocation is NOT PROVEN.
+- `input.interruption.status` and `lifecyclePosition` are caller-supplied. The bridge constructs an in-memory RUNNING → INTERRUPTED ArgCore state using TCS source IDs; it does not verify a durable interruption/checkpoint event.
+- `authority`, `policy`, and `budget` are caller-supplied. The bridge does not itself retrieve or verify a persisted Governor decision/approval as their source.
+- The narrower actual TCS intent identity → ArgCore 008 authorization/admission binding passes tests and all four required workflows on `c62703350d3959a03050820c11c238f4fea9b388`. This is adapter-level evidence, not proof of a complete operational recovery path.
+- Independent second-AI review remains outstanding. GitHub Copilot code review was identified as an option, but it consumes AI credits and may use GitHub Actions minutes; no review was requested while spending remains frozen.
 
 ## ArgQuant acceptance direction
 
