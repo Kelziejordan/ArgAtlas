@@ -197,12 +197,23 @@ ARG now contains `src/tcs/argcore-recovery-admission.js`, a narrow bridge that:
 
 Status:
 - PostgreSQL durable recovery admission: IMPLEMENTED / TESTED.
-- ARG-side actual-TCS-to-ArgCore 008 authorization/admission bridge: IMPLEMENTED / TESTED / CI-VERIFIED on exact head `c62703350d3959a03050820c11c238f4fea9b388`.
+- ARG-side actual-TCS-to-ArgCore 008 adapter bridge: IMPLEMENTED / TESTED / CI-VERIFIED on exact head `c62703350d3959a03050820c11c238f4fea9b388`. Operational runtime invocation and authoritative interruption/Governor provenance: NOT PROVEN.
 - Fresh-process replay denial through the bridge: TESTED in file-backed and PostgreSQL integration.
 - Automatic resume or replay after an ambiguous external effect: NOT IMPLEMENTED; fail-closed behavior remains.
 - Caller-provided interruption context remains an input boundary; this bridge is authorization/admission evidence, not proof of automatic recovery or remote-provider exactly-once behavior.
 
 Next justified gate: obtain an independent second-AI review of exact head `c62703350d3959a03050820c11c238f4fea9b388`, reconcile every finding, and complete the remaining agreed acceptance criteria. Do not modify ArgCore 008 or invoke a provider / resume an ambiguous external effect.
+
+
+### Pre-review integration audit — 2026-12-06
+
+Read-only inspection of the exact candidate found:
+- The bridge module is imported by tests, but no call site was found in the inspected runtime entrypoints `api/arg-bootstrap.js`, `api/conversation.js`, `src/orchestration/orchestrator.js`, or `src/runtime/argcore-adapter.js`. Operational runtime recovery invocation is NOT PROVEN.
+- `input.interruption.status` and `lifecyclePosition` are caller-supplied. The bridge constructs an in-memory RUNNING → INTERRUPTED ArgCore state using TCS source IDs; it does not verify a durable interruption/checkpoint event.
+- `authority`, `policy`, and `budget` are caller-supplied. The bridge does not itself retrieve or verify a persisted Governor decision/approval as their source.
+- The narrower actual TCS intent identity → ArgCore 008 authorization/admission binding passes tests and all four required workflows on `c62703350d3959a03050820c11c238f4fea9b388`. This is adapter-level evidence, not proof of a complete operational recovery path.
+
+Independent second-AI review remains outstanding. GitHub Copilot code review was identified as an option, but it consumes AI credits and may use GitHub Actions minutes; no review was requested while spending remains frozen. No code, deployment, production state or spending changed during this audit.
 
 ### ArgQuant gate
 
