@@ -6,7 +6,7 @@ Status: ACTIVE SEQUENTIAL EXECUTION REGISTER
 
 The active plan is one development repository at a time, with two sequential objectives:
 
-1. **ARG Functional v1 persistence — ACTIVE / FIRST.** Finish the existing PR #143 implementation. Preserve accepted work; do not rebuild it. Complete exact-head evidence, close the actual TCS-to-ArgCore 008 recovery-admission binding gap, obtain independent review, and complete the agreed acceptance gate.
+1. **ARG Functional v1 persistence — ACTIVE / FIRST.** Finish the existing PR #143 implementation. Preserve accepted work; do not rebuild it. Complete exact-head evidence, preserve accepted work, implement and test the actual TCS-to-ArgCore 008 recovery-admission bridge, obtain independent review, and complete the agreed acceptance gate.
 2. **ArgQuant integration — QUEUED / SECOND.** Start only after ARG Functional v1 persistence is accepted. Implement ArgQuant inside the original `Kelziejordan/Arg` ecosystem on a separate feature branch, using existing governance, economic controls, TCS and ArgLearn. Establish provenance/licensing before importing source.
 3. **ARG-X — DEFERRED.** Keep the experimental ecosystem separate and untouched until both main ARG objectives are complete or priorities are explicitly changed.
 
@@ -14,16 +14,34 @@ No parallel development across repositories or unrelated tracks while these two 
 
 ArgCore 008, accepted architecture, production, deployment and spending remain frozen. No protected merge, production mutation, deployment, paid provider use, cloud-spending expansion or real-money operation is authorized.
 
-## Current PR #143 checkpoint — 2026-12-05
+## Current PR #143 checkpoint — 2026-12-05 (post-repair)
 
 - ARG main: `d9e7525e43335d83c752eac614fe48d7a8863faf`.
 - PR #143 branch: `work/arg-functional-v1-persistence-001`.
-- Exact head: `e1823b1d010b314d5b7039b8adf874132df32d43`.
-- PR: OPEN / DRAFT / UNMERGED; 113 commits ahead, 0 behind.
-- Four required workflows passed on this exact head; latest evidence artifacts are retained and unexpired.
-- No submitted GitHub reviews or inline review threads.
-- PostgreSQL recovery admission is IMPLEMENTED / TESTED at the adapter boundary. Its binding to the actual interrupted TCS intent through ArgCore 008 is NOT PROVEN. The current diagnostic's explanatory text is inaccurate: the TCS intent does contain executionId; the diagnostic uses a synthetic recovery identity and mismatched action.
-- Next repair boundary: narrow ARG-side bridge from actual TCS intent identity to frozen ArgCore 008 authorization and durable TCS single-use admission. No provider replay or automatic resume of ambiguous external effects.
+- Exact head: `c62703350d3959a03050820c11c238f4fea9b388`.
+- PR: OPEN / DRAFT / UNMERGED; 126 commits ahead, 0 behind; 61 changed files.
+- All four required workflows passed on this exact head:
+  - Orchestration CI — run `47592480771`.
+  - Memory Lifecycle — run `47592480727`.
+  - Proof Spine — run `47592480742`.
+  - B1 Denial Boundary — run `47592480713`.
+- Exact-head artifacts retained and unexpired:
+  - Companion PostgreSQL: artifact `15963441676`, 213,170 bytes.
+  - DigitalHands: artifact `15962869665`, 49,763 bytes.
+  - Proof Spine: artifact `15963535753`, 1,245 bytes.
+- No submitted GitHub reviews or inline review threads; independent second-AI review remains outstanding.
+- ARG-side recovery bridge now binds the actual TCS EXECUTION_INTENT, canonical execution identity, principal, governance action, effect action, resource and source-event IDs to frozen ArgCore 008 authorization and durable single-use TCS admission.
+- The bridge persists ArgCore recovery provenance/integrity and denies synthetic, mismatched, missing-source, already-verified and replay attempts.
+- Ambiguous external effects remain BLOCKED. The bridge returns no execution permission and never invokes a provider or automatic resume.
+- ArgCore 008 and accepted architecture remain untouched. No merge, deployment, production mutation, provider call or spending occurred.
+
+### Remaining acceptance boundaries
+
+- Independent second-AI review and finding reconciliation.
+- Confirm the agreed v1 resume boundary without broadening into a general DAG scheduler; ambiguous external outcomes remain blocked.
+- The bridge consumes an explicitly supplied interrupted-lifecycle context; caller-side interruption truth remains an input boundary.
+- Remote-provider exactly-once behavior, automatic in-flight resume, physical-device acceptance, Companion planning-provider economic preflight, production DB grants/RLS, production migration and deployment remain unproven / unauthorized.
+- PR #114 file-level disposition remains unverified and should be reopened only if the independent review demonstrates a relevant overlap.
 
 ## ArgQuant acceptance direction
 
