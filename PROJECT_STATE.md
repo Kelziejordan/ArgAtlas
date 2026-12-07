@@ -1,7 +1,7 @@
 # ArgAtlas Project State
 
-Date: 2026-12-03
-Status: CURRENT — ARG FUNCTIONAL V1 IN PROGRESS; LATEST PR #143 HEAD HAS MIXED CI
+Historical snapshot date: 2026-12-03
+Status: HISTORICAL — SUPERSEDED BY docs/ARG_ECOSYSTEM_RECONCILIATION_2026-12-07.md. Retained as a record of the December 3 state.
 
 ## Current source-state update — 2026-12-03
 
