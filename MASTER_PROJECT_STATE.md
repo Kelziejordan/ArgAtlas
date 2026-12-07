@@ -1,11 +1,25 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-12-06
+Last Updated: 2026-12-07
 
 ## Identity
 
 ArgAtlas is the engineering continuity and provenance system for the Arg ecosystem. It records authoritative current state, verified evidence, decisions, uncertainty, and the next justified engineering gate.
+
+## Current reconciliation — 2026-12-07
+
+Status: AUTHORITATIVE CURRENT EXECUTION GATE
+Detailed exact-head evidence, PR dispositions, open acceptance boundaries and next steps: `docs/ARG_ECOSYSTEM_RECONCILIATION_2026-12-07.md`.
+
+- Active ARG candidate: PR #143, branch `work/arg-functional-v1-persistence-001`, head `27679423bf0191155b9ccbfda378af30bb570fe8`, base main `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- Four required exact-head workflows passed; retained Companion PostgreSQL, DigitalHands and Proof Spine evidence was present and unexpired at reconciliation.
+- PR #143 remains OPEN / DRAFT / UNMERGED. Independent review and final acceptance remain outstanding.
+- Recovery-admission bridge is tested as an adapter, but runtime invocation and trusted durable interruption/Governor provenance are NOT PROVEN.
+- PRs #144–#147 are deferred. ARG-X remains deferred.
+- ArgCore 008, accepted architecture, production, deployment and spending remain frozen.
+- Next gate: independent exact-head review, bounded recovery/economic-preflight acceptance work, physical-device acceptance, explicit v1 scope disposition, then final exact-commit certification.
+- Older dated records below are historical checkpoints and do not override this December 7 reconciliation.
 
 ## Current project position
 
