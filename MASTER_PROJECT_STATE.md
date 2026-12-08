@@ -1,15 +1,28 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-12-07
+Last Updated: 2026-12-08
 
-## Identity
-
-ArgAtlas is the engineering continuity and provenance system for the Arg ecosystem. It records authoritative current state, verified evidence, decisions, uncertainty, and the next justified engineering gate.
-
-## Current reconciliation — 2026-12-07
+## Current reconciliation — 2026-12-08
 
 Status: AUTHORITATIVE CURRENT EXECUTION GATE
+Detailed exact-head evidence, PR dispositions, open acceptance boundaries and next steps: `docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-08.md`.
+
+- Active ARG Functional v1 candidate: PR #143, branch `work/arg-functional-v1-persistence-001`, exact head `10200da23b5fc2a67d85df0c018459e8f5efb226`, base main `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- Four required exact-head workflows passed: Arg Orchestration CI run 48122965830; ArgOS Memory Lifecycle run 48122965912; ArgOS Proof Spine run 48122966094; Arg B1 Denial Boundary run 48122966020.
+- Codex review of the previous candidate found five runtime findings. Bounded repairs have been committed and are awaiting a fresh exact-head Codex review.
+- Automatic recovery/resume is explicitly excluded from Functional v1. Ambiguous external effects remain fail-closed; no automatic replay is authorized.
+- PR #143 remains OPEN / DRAFT / UNMERGED. Final acceptance and certification remain outstanding.
+- Documentation reconciliation PRs: Arg #148, ArgCore #15, ArgLearn #4, ArgAtlas #7; all remain OPEN / DRAFT / UNMERGED pending review/disposition. No merge is authorized.
+- ArgCore 008, accepted architecture, production, deployment and spending remain frozen.
+- ARG-X remains separate and deferred.
+- Next gate: fresh exact-head Codex review, disposition any new findings, physical-device acceptance, final acceptance register, and exact-commit certification.
+
+## Historical reconciliation — 2026-12-07 (superseded)
+
+## Reconciliation snapshot — 2026-12-07
+
+Status: HISTORICAL CHECKPOINT — SUPERSEDED BY 2026-12-08
 Detailed exact-head evidence, PR dispositions, open acceptance boundaries and next steps: `docs/ARG_ECOSYSTEM_RECONCILIATION_2026-12-07.md`.
 
 - Active ARG candidate: PR #143, branch `work/arg-functional-v1-persistence-001`, head `27679423bf0191155b9ccbfda378af30bb570fe8`, base main `d9e7525e43335d83c752eac614fe48d7a8863faf`.
