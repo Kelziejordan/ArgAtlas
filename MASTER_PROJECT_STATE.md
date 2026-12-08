@@ -234,3 +234,8 @@ Independent second-AI review remains outstanding. GitHub Copilot code review was
 ArgQuant remains QUEUED / NOT STARTED. Its integration must not begin until PR #143 has completed its acceptance gate. Use a separate ARG feature branch, preserve existing ARG governance authority, enforce the economic gate, persist evidence through the existing TCS, and feed verified outcomes to ArgLearn. ARG-X is not an integration target for this phase.
 
 Operating rule: SHIP → FREEZE → PROVE → EXPAND.
+
+
+## Current reconciliation — 2026-12-08
+
+The current exact-head ARG Functional v1 status is recorded in [ARG Functional v1 Status — 2026-12-08](./docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-08.md). PR #143 is OPEN / DRAFT / UNMERGED at `f57f17742496cd03ca2bfd1100ef4a81cb96549b`; all four required workflows passed on that exact head. The Companion planning-provider economic denial test now proves authorization occurs before provider adapter initialization, with zero provider factory and execution calls on denial. Codex independent review has been requested and is pending. Trusted interruption detection/automatic resume, physical-device acceptance, production DB grants/RLS, production migration/deployment and live-provider behavior remain NOT PROVEN / NOT AUTHORIZED. ArgCore 008, architecture, production, spending and ARG-X boundaries remain frozen/deferred.
