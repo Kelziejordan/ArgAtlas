@@ -208,3 +208,8 @@ Unknown or conflicting state remains explicitly unknown or conflicting until evi
 ## Continuity rule
 
 After every meaningful engineering transition, update this file and the relevant current checkpoint. Historical checkpoints remain immutable records of their time and are not retroactively rewritten.
+
+
+## Current status pointer — 2026-12-08
+
+This December 3 snapshot is preserved as historical evidence. Current candidate identity, exact-head CI results, latest economic-denial boundary, Codex review request and remaining acceptance gates are recorded in [ARG Functional v1 Status — 2026-12-08](./docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-08.md). Do not use the older mixed-CI head in this snapshot as the current candidate.
