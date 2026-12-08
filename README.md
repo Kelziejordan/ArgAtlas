@@ -8,7 +8,7 @@ It preserves what is known, what is evidenced, what remains uncertain, and what 
 
 - [Master Project State](./MASTER_PROJECT_STATE.md) — current ecosystem authority and active engineering gate.
 - [Project State](./PROJECT_STATE.md) — current ARG architecture, implementation status and proof boundaries.
-- [ARG Functional v1 Status — 2026-12-03](./docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-03.md) — current exact-head source and CI reconciliation.
+- [ARG Functional v1 Status — 2026-12-08](./docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-08.md) — current exact-head source and CI reconciliation.
 - [ARG Functional v1 Certification — 2026-12-01](./docs/ARG_FUNCTIONAL_V1_CERTIFICATION_2026-12-01.md) — preserved historical exact-head evidence.
 - [ARG Next Milestones](./docs/ARG_NEXT_MILESTONES_2026-12-02.md) — ordered execution register; the file's current contents are dated 2026-12-03.
 - [ARG PR Portfolio Reconciliation — 2026-12-01](./docs/ARG_PR_PORTFOLIO_RECONCILIATION_2026-12-01.md) — historical PR inventory snapshot.
