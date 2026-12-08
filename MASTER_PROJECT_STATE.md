@@ -1,11 +1,38 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-12-06
+Last Updated: 2026-12-08
 
-## Identity
+## Current reconciliation — 2026-12-08
 
-ArgAtlas is the engineering continuity and provenance system for the Arg ecosystem. It records authoritative current state, verified evidence, decisions, uncertainty, and the next justified engineering gate.
+Status: AUTHORITATIVE CURRENT EXECUTION GATE
+Detailed exact-head evidence, PR dispositions, open acceptance boundaries and next steps: `docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-08.md`.
+
+- Active ARG Functional v1 candidate: PR #143, branch `work/arg-functional-v1-persistence-001`, exact head `10200da23b5fc2a67d85df0c018459e8f5efb226`, base main `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- Four required exact-head workflows passed: Arg Orchestration CI run 48122965830; ArgOS Memory Lifecycle run 48122965912; ArgOS Proof Spine run 48122966094; Arg B1 Denial Boundary run 48122966020.
+- Codex review of the previous candidate found five runtime findings. Bounded repairs have been committed and are awaiting a fresh exact-head Codex review.
+- Automatic recovery/resume is explicitly excluded from Functional v1. Ambiguous external effects remain fail-closed; no automatic replay is authorized.
+- PR #143 remains OPEN / DRAFT / UNMERGED. Final acceptance and certification remain outstanding.
+- Documentation reconciliation PRs: Arg #148, ArgCore #15, ArgLearn #4, ArgAtlas #7; all remain OPEN / DRAFT / UNMERGED pending review/disposition. No merge is authorized.
+- ArgCore 008, accepted architecture, production, deployment and spending remain frozen.
+- ARG-X remains separate and deferred.
+- Next gate: fresh exact-head Codex review, disposition any new findings, physical-device acceptance, final acceptance register, and exact-commit certification.
+
+## Historical reconciliation — 2026-12-07 (superseded)
+
+## Reconciliation snapshot — 2026-12-07
+
+Status: HISTORICAL CHECKPOINT — SUPERSEDED BY 2026-12-08
+Detailed exact-head evidence, PR dispositions, open acceptance boundaries and next steps: `docs/ARG_ECOSYSTEM_RECONCILIATION_2026-12-07.md`.
+
+- Active ARG candidate: PR #143, branch `work/arg-functional-v1-persistence-001`, head `27679423bf0191155b9ccbfda378af30bb570fe8`, base main `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- Four required exact-head workflows passed; retained Companion PostgreSQL, DigitalHands and Proof Spine evidence was present and unexpired at reconciliation.
+- PR #143 remains OPEN / DRAFT / UNMERGED. Independent review and final acceptance remain outstanding.
+- Recovery-admission bridge is tested as an adapter, but runtime invocation and trusted durable interruption/Governor provenance are NOT PROVEN.
+- PRs #144–#147 are deferred. ARG-X remains deferred.
+- ArgCore 008, accepted architecture, production, deployment and spending remain frozen.
+- Next gate: independent exact-head review, bounded recovery/economic-preflight acceptance work, physical-device acceptance, explicit v1 scope disposition, then final exact-commit certification.
+- Older dated records below are historical checkpoints and do not override this December 7 reconciliation.
 
 ## Current project position
 
@@ -220,3 +247,8 @@ Independent second-AI review remains outstanding. GitHub Copilot code review was
 ArgQuant remains QUEUED / NOT STARTED. Its integration must not begin until PR #143 has completed its acceptance gate. Use a separate ARG feature branch, preserve existing ARG governance authority, enforce the economic gate, persist evidence through the existing TCS, and feed verified outcomes to ArgLearn. ARG-X is not an integration target for this phase.
 
 Operating rule: SHIP → FREEZE → PROVE → EXPAND.
+
+
+## Current reconciliation — 2026-12-08
+
+The current exact-head ARG Functional v1 status is recorded in [ARG Functional v1 Status — 2026-12-08](./docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-08.md). PR #143 is OPEN / DRAFT / UNMERGED at `f57f17742496cd03ca2bfd1100ef4a81cb96549b`; all four required workflows passed on that exact head. The Companion planning-provider economic denial test now proves authorization occurs before provider adapter initialization, with zero provider factory and execution calls on denial. Codex independent review has been requested and is pending. Trusted interruption detection/automatic resume, physical-device acceptance, production DB grants/RLS, production migration/deployment and live-provider behavior remain NOT PROVEN / NOT AUTHORIZED. ArgCore 008, architecture, production, spending and ARG-X boundaries remain frozen/deferred.
