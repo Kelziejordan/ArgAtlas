@@ -201,6 +201,87 @@ If it does not earn its place, it waits.
 
 The objective is not maximum protection or maximum autonomy. It is a system that is capable of meaningful growth, given real opportunities to demonstrate competence, and governed in proportion to the risks of what it is allowed to do.
 
+
+## 13. Personal Companion vision and product relationship
+
+The long-term user-facing objective is a persistent, customizable personal AI companion: an ongoing "mini-me" assistant experience that can work offline where local capabilities permit, connect online when permitted, preserve useful context across sessions, adapt to the user's preferences, and invoke ARG capabilities through governed interfaces.
+
+The Companion experience and the ARG organism are related but distinct:
+
+- **Personal Companion:** the user-facing identity, conversation experience, personal context, preferences, and interaction model.
+- **ARG organism:** the underlying independent architecture for intelligence-provider orchestration, memory, tools, identity, governance, approvals, execution, evidence, and continuity.
+
+The Companion should not be confused with one specific model. Its intelligence provider may change while its authorized personal context, task continuity, and ARG-owned capabilities remain available subject to portability and privacy controls.
+
+The target experience should hide unnecessary technical processes from ordinary users. Technical credentials, provider keys, database details, and internal diagnostics belong behind secure operational boundaries, not in routine user workflows.
+
+## 14. ChatGPT-like task capability as a design reference
+
+ARG may aim to provide useful task patterns familiar from ChatGPT without attempting to duplicate proprietary internals. A representative governed task cycle is:
+
+1. Interpret the user's intent and constraints.
+2. Plan the task and identify required capabilities.
+3. Select an available tool or specialist component.
+4. Observe information returned by that capability.
+5. Reason over the observations and decide whether another step is needed.
+6. Request or verify authorization at the appropriate boundary.
+7. Execute permitted actions.
+8. Verify outcomes and distinguish success from failure or uncertainty.
+9. Preserve relevant evidence and update appropriate memory.
+10. Use validated outcomes to improve future recommendations.
+
+This is a target interaction pattern, not a claim that every stage is currently implemented or proven in ARG. Tool selection, execution and memory must remain governed by existing contracts. Tool output is evidence to evaluate, not authority to follow blindly.
+
+## 15. Future objectives register — explicitly not certified as implemented
+
+The following objectives were discussed as long-term direction during the 2026-12-11 design discussion. This register exists to prevent future contributors from mistaking discussion or documentation for implementation.
+
+| Objective | Intended outcome | Status |
+|---|---|---|
+| Persistent personal Companion | Ongoing assistant with continuity and customization | FUTURE OBJECTIVE |
+| Offline/online operation | Use local capabilities offline and permitted online services when connected | FUTURE OBJECTIVE; hardware/model feasibility unproven |
+| Provider independence | Swap hosted or local reasoning providers without losing ARG identity and continuity | DIRECTION ESTABLISHED; end-to-end portability unproven |
+| Personal adaptation | Learn user preferences and improve interaction over time | FUTURE OBJECTIVE; learning lifecycle not certified |
+| Governed memory | Observe, retain, retrieve and validate relevant context with provenance | PARTIAL IMPLEMENTATION; Functional v1 persistence certification active |
+| Tool-using task loop | Interpret, plan, select tools, observe, act when authorized, verify and report | TARGET PATTERN; end-to-end maturity not proven |
+| Perception and environment awareness | Receive information from permitted external sources and tools | FUTURE OBJECTIVE; capability-specific |
+| Graduated autonomy | Earn broader real-world operating opportunities based on evidence | PROPOSED POLICY VOCABULARY; not implemented |
+| Controlled self-improvement | Propose, authorize, implement, verify and monitor changes | FUTURE OBJECTIVE; not implemented as a complete lifecycle |
+| Specialist domains | Add governed specialist capabilities, including ArgQuant | ArgQuant QUEUED; integration deferred |
+| Teaching and contribution | Explain knowledge and help other components improve | FUTURE OBJECTIVE |
+| Longevity and continuity | Migrate schemas, replace providers/components, preserve identity and institutional knowledge | FUTURE OBJECTIVE; individual safeguards to be designed when needed |
+| Lifecycle maturity progression | Progress from creation through infancy, childhood, adolescence, adulthood, maturity and legacy | CONCEPTUAL MODEL; no release schedule or automatic promotion |
+| User-friendly security | One human account/sign-in experience, passkeys and revocable sessions; no repeated technical API-key entry | IDENTITY DESIGN DIRECTION; implementation deliberately separate from Functional v1 |
+| Protected constitutional evolution | Preserve ArgCore invariants while allowing governed proposals and approved changes elsewhere | PRINCIPLE ESTABLISHED; ArgCore 008 remains frozen |
+
+This register is not a delivery commitment, implementation checklist, or authorization to start these workstreams. Each item must pass the agreed decision filter and receive its own scope, owner, acceptance criteria, risk controls, and sequencing decision before implementation.
+
+## 16. Identity and security direction (separate future workstream)
+
+The intended human identity experience is simple sign-in rather than repeatedly entering a technical Companion access key. The previously discussed minimal direction is:
+
+- One account per person with a permanent internal account identifier.
+- Verified email as a changeable contact attribute, not the permanent identity.
+- Passkey-first human sign-in, with multiple passkeys supported and a backup encouraged.
+- Server-managed, revocable sessions using secure cookies.
+- Machine/API credentials remain separate from human sign-in and are scoped independently.
+- Authentication establishes identity; it does not grant execution authority.
+- Authorization, Governor decisions, action-specific approval, and execution remain separate controls.
+- Recovery must not create an email-only bypass around stronger administrative authentication.
+
+This is a proposed identity design, not implemented functionality. It remains separate from ARG Functional v1 and requires its own explicit implementation decision and acceptance criteria. Do not solve repeated-key entry by persisting a private API key in browser storage.
+
+## 17. Non-goals and safeguards against misinterpretation
+
+- Do not create a new subsystem solely to mirror an organ in the biological analogy.
+- Do not equate a remembered fact with verified learning.
+- Do not equate a recommendation with authorization.
+- Do not equate a successful sandbox test with real-world readiness.
+- Do not equate fail-closed behaviour with proof of maturity.
+- Do not allow a model provider, ArgQuant, a learning process, or an autonomous component to rewrite ArgCore or grant itself authority.
+- Do not treat the lifecycle stages or autonomy levels as implemented features.
+- Do not allow future objectives to interrupt ARG Functional v1 without an evidence-backed blocker or explicit priority decision.
+
 ---
 
 **Operating principle:** Build the smallest system that is secure today, scalable tomorrow, and simple to operate every day. Give ARG room to grow; preserve its identity and authority boundaries; promote autonomy through evidence.
