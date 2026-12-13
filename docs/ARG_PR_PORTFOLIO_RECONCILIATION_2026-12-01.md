@@ -93,3 +93,20 @@ A utility PR can remain less polished than the central runtime, but it cannot be
 
 Current result: **PR PORTFOLIO RECONCILED AT THE INVENTORY / EVIDENCE LEVEL; MULTIPLE PR DISPOSITIONS AND REPAIRS REMAIN OPEN.** This is not a claim that all PRs are complete.
 
+
+
+## Live PR #143 addendum — 2026-12-13
+
+This addendum supersedes only the #143 row's dated checkpoint above; all other PR rows remain a historical 2026-12-01 inventory and have not been revalidated in this update.
+
+- PR: [Arg #143](https://github.com/Kelziejordan/Arg/pull/143), OPEN / DRAFT / UNMERGED.
+- Base: `main`, recorded base SHA `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- Runtime/code checkpoint independently reviewed: `9dff57e4b298d93584c6173c7722a865d831e77a`.
+- Documentation-only ledger commit added on PR branch: `c9c123a3bf96eee828471016c54c42c14e9308a7`; this is the current PR head at this addendum. Exact-head CI for this new documentation commit is NOT YET VERIFIED.
+- Four required workflows passed on runtime/code checkpoint: runs `49007155336`, `49007155347`, `49007155352`, `49007155379`. Vercel status on that checkpoint was success. Do not transfer this claim to the later documentation-only head without checking its own status.
+- Independent Codex review completed against runtime/code checkpoint. One outstanding P2 at `src/orchestration/learning-enabled-orchestrator.js:127`: `result.summary.latencyMs` is not present in the normal orchestrator summary; derive measured latency from provider results or observation. Finding remains OPEN / UNRESOLVED.
+- Physical-device acceptance remains NOT DONE.
+- Operator local bootstrap event text is operator-supplied, not independently read from TCS. Its checkpoint executionId differs from the intent/result executionId; retain as UNVERIFIED until original TCS records and contract establish whether the difference is legitimate. MHTML is a page snapshot, not raw TCS evidence.
+- PR metadata reports 70 changed files and mergeable=false at the time of inspection. PR remains draft and unmerged. No merge, deployment, production mutation, or spending was performed or authorized.
+
+Disposition: ACTIVE V1 CANDIDATE / IN PROGRESS. Preserve; resolve the P2 and complete physical-device acceptance before final acceptance. No claim of complete Functional v1 certification.
