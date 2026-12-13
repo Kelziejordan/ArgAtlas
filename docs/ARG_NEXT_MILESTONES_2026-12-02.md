@@ -1,4 +1,4 @@
-# ARG Next Milestones — 2026-12-05
+# ARG Next Milestones — 2026-12-13
 
 Status: ACTIVE SEQUENTIAL EXECUTION REGISTER
 
@@ -236,3 +236,16 @@ IN PROGRESS: ARG Functional v1 persistence (PR #143) first. ArgQuant is queued s
 DEFER: live autonomous repair, real-money trading, broad architecture expansion and ARG-X integration.
 
 Operating rule: SHIP what works. FREEZE what is accepted. PROVE what remains. Then earn the right to EXPAND.
+
+
+## Current gate reconciliation — 2026-12-13
+
+ARG Functional v1 remains the sole active primary objective. The live PR #143 state and exact runtime evidence are recorded in the current master/project state and the PR portfolio addendum. The last runtime/code checkpoint reviewed was `9dff57e4b298d93584c6173c7722a865d831e77a`; four required workflows passed on that checkpoint (runs `49007155336`, `49007155347`, `49007155352`, `49007155379`). A documentation-only evidence-ledger commit `c9c123a3bf96eee828471016c54c42c14e9308a7` was then added to the PR branch; CI has not yet been re-established on that new head.
+
+Remaining active acceptance gates:
+1. Resolve the independent Codex P2 measured-provider-latency finding on the learning-enabled orchestrator, with regression coverage and exact-head CI.
+2. Complete physical-device acceptance; browser/Playwright emulation is not device proof.
+3. Reconcile the Operator bootstrap checkpoint executionId discrepancy against original TCS records; supplied event text and MHTML do not independently prove the database record or hash chain.
+4. Complete final operator acceptance and obtain separate explicit merge authorization.
+
+ArgQuant remains QUEUED / SECOND. ARG-X remains DEFERRED. No runtime code, merge, deployment, production mutation, paid provider usage, spending, or architecture expansion is authorized by this records update.
