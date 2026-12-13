@@ -1,7 +1,7 @@
 # Arg Ecosystem — Master Project State
 
 Status: CURRENT
-Last Updated: 2026-12-06
+Last Updated: 2026-12-13
 
 ## Identity
 
@@ -220,3 +220,26 @@ Independent second-AI review remains outstanding. GitHub Copilot code review was
 ArgQuant remains QUEUED / NOT STARTED. Its integration must not begin until PR #143 has completed its acceptance gate. Use a separate ARG feature branch, preserve existing ARG governance authority, enforce the economic gate, persist evidence through the existing TCS, and feed verified outcomes to ArgLearn. ARG-X is not an integration target for this phase.
 
 Operating rule: SHIP → FREEZE → PROVE → EXPAND.
+
+
+## Live repository reconciliation — 2026-12-13
+
+Source of truth checked directly against Kelziejordan/Arg PR #143 and GitHub Actions.
+
+- Arg main: `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- PR #143 branch: `work/arg-functional-v1-persistence-001`.
+- Runtime/code checkpoint reviewed: `9dff57e4b298d93584c6173c7722a865d831e77a`.
+- Documentation-only evidence-ledger commit appended on that branch: `c9c123a3bf96eee828471016c54c42c14e9308a7`; this is now the PR head. It does not change runtime source, but exact-head CI for this new documentation commit has not yet been re-established.
+- PR #143 remains OPEN / DRAFT / UNMERGED. Its metadata reports 70 changed files after the ledger update. GitHub currently reports mergeable=false; do not infer the cause without fresh branch/base reconciliation.
+- Four workflows completed SUCCESS on runtime/code checkpoint `9dff57e4b298d93584c6173c7722a865d831e77a`: Arg Orchestration CI run `49007155336`, ArgOS Memory Lifecycle run `49007155347`, ArgOS Proof Spine run `49007155352`, and Arg B1 Denial Boundary run `49007155379`. The commit's combined status also reports Vercel success. These are evidence for the runtime/code checkpoint, not a new full CI claim for documentation commit `c9c123a`.
+- Exact-head independent Codex review is complete for runtime/code checkpoint `9dff57e`. One outstanding P2: `src/orchestration/learning-enabled-orchestrator.js:127` reads `result.summary.latencyMs`, but normal orchestrator summaries expose requested/succeeded/failed counts; measured latency is available from provider results or observation. No repair is included in this documentation-only update.
+- Physical-device acceptance remains NOT DONE. Playwright viewport evidence is not physical-device acceptance.
+- Operator bootstrap event text for correlation `450af6c0-b43b-4059-b044-214b33a4c3ea`, sequences 165–175, was supplied in conversation and reports a deterministic local no-external-effect run reaching VERIFIED_RESULT. It has not been independently re-read from the TCS database. The uploaded MHTML is a Companion page snapshot, not the raw TCS export. The checkpoint executionId differs from the intent/result executionId; this remains UNVERIFIED pending original event retrieval and contract reconciliation. Separate earlier runs do not by themselves explain the mismatch.
+- Production DB grants/RLS, production migration/deployment, paid/live-provider behavior, and real economic results remain NOT VERIFIED / NOT AUTHORIZED. ArgCore 008 and accepted architecture remain frozen; ARG-X remains separate/deferred.
+
+Disposition: ARG Functional v1 remains IN PROGRESS. Preserve candidate and evidence; resolve the P2 and complete physical-device/user acceptance before merge consideration. No merge or production action is authorized.
+
+
+## Future-objective continuity pointer — 2026-12-13
+
+The durable future-objective register is `docs/ARG_FUTURE_OBJECTIVES_REGISTER.md`. It separates captured objectives from implemented/proven capabilities. An objective appearing in that register is not evidence of implementation or acceptance.
