@@ -252,3 +252,18 @@ Operating rule: SHIP → FREEZE → PROVE → EXPAND.
 ## Current reconciliation — 2026-12-08
 
 The current exact-head ARG Functional v1 status is recorded in [ARG Functional v1 Status — 2026-12-08](./docs/ARG_FUNCTIONAL_V1_STATUS_2026-12-08.md). PR #143 is OPEN / DRAFT / UNMERGED at `f57f17742496cd03ca2bfd1100ef4a81cb96549b`; all four required workflows passed on that exact head. The Companion planning-provider economic denial test now proves authorization occurs before provider adapter initialization, with zero provider factory and execution calls on denial. Codex independent review has been requested and is pending. Trusted interruption detection/automatic resume, physical-device acceptance, production DB grants/RLS, production migration/deployment and live-provider behavior remain NOT PROVEN / NOT AUTHORIZED. ArgCore 008, architecture, production, spending and ARG-X boundaries remain frozen/deferred.
+
+
+## Current reconciliation — 2026-12-14
+
+Status: AUTHORITATIVE CURRENT EXECUTION GATE. This section supersedes earlier current-state statements above only where they conflict; dated historical checkpoints remain preserved.
+
+- Active ARG Functional v1 candidate: PR #143, OPEN / DRAFT / UNMERGED. Live GitHub head: `00f35238133e1af817fdf5c0a94bbe96c3ae4aa3`; base main: `d9e7525e43335d83c752eac614fe48d7a8863faf`.
+- All four required workflows passed on that exact head: B1 Denial Boundary 49172328270; Memory Lifecycle 49172328281; Proof Spine 49172328305; Orchestration CI 49172328284 (including PostgreSQL integration).
+- Fresh authenticated Operator Companion Preview evidence (correlation `048c849a-1057-4620-9e6d-14b514fe5bb9`, TCS sequences 208–218) confirms the same canonical execution ID across EXECUTION_INTENT, ARG_EXECUTION_START_CHECKPOINT, EXECUTION_OUTCOME and VERIFIED_RESULT. Evidence reference: operator-uploaded `ARG Operator Companion results 2.txt` (ChatGPT conversation file reference `turn466file0`).
+- PR #143's measured-provider-latency P2 remains outstanding; current source still reads `result.summary?.latencyMs` although normal orchestrator summaries do not expose it. Repair and exact-head re-review remain required.
+- Formal physical-device acceptance remains NOT PROVEN. Phone use during the authenticated Preview workflow is not, by itself, a complete physical-device acceptance record.
+- All nine returned inline review threads on #143 are resolved; the latency P2 is a separate review comment and remains outstanding.
+- PR #143 remains draft/unmerged. No merge, Production deployment, production DB mutation, paid provider call, spending, or live economic operation is authorized.
+- ArgCore 008 and accepted architecture remain frozen. Automatic recovery/resume remains excluded from Functional v1; ambiguous external effects remain fail-closed. ArgQuant remains queued until Functional v1 acceptance; ARG-X remains deferred.
+- Next gate: repair the measured-latency metric using an authoritative measured source; obtain exact-head CI and independent re-review; complete and record physical-device acceptance; reconcile the final acceptance register; then request a separate merge decision.
