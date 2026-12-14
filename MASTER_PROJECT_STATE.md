@@ -267,3 +267,12 @@ Status: AUTHORITATIVE CURRENT EXECUTION GATE. This section supersedes earlier cu
 - PR #143 remains draft/unmerged. No merge, Production deployment, production DB mutation, paid provider call, spending, or live economic operation is authorized.
 - ArgCore 008 and accepted architecture remain frozen. Automatic recovery/resume remains excluded from Functional v1; ambiguous external effects remain fail-closed. ArgQuant remains queued until Functional v1 acceptance; ARG-X remains deferred.
 - Next gate: repair the measured-latency metric using an authoritative measured source; obtain exact-head CI and independent re-review; complete and record physical-device acceptance; reconcile the final acceptance register; then request a separate merge decision.
+
+
+## December 14, 2026 — physical-device evidence and new blocker
+
+The operator supplied a physical-phone screenshot of the ARG Operator Companion Preview. It shows the mobile page rendered, the operator service ready, the quick connection check retrieving 11 TCS records, and successful read-only inspection of the saved execution for correlation `048c849a-1057-4620-9e6d-14b514fe5bb9` (execution `99cc3df60c06d73b77aa937c529337c7`, terminal state COMPLETED). This proves mobile rendering and evidence retrieval. Formal physical-device acceptance remains PARTIAL because the separate Operator status panel says "Not connected" despite successful retrieval; clarify that status before closing acceptance.
+
+Independent Codex review of PR #143 head `ec8a5d6f3d3e0c1e3323612b96cb7a1969dd0f23` found a new P2: the Companion request abort timer does not necessarily cancel awaited PostgreSQL TCS/Vault operations. A stalled query can outlive the request budget and prevent durable finalization. This is OPEN and must be repaired, regression-tested, CI-verified and independently re-reviewed.
+
+PR #143 remains OPEN / DRAFT / UNMERGED. Canonical identity remains runtime-proven; measured-latency repair is implemented; full Functional v1 certification is not achieved. ArgCore 008, architecture, Production and spending remain frozen. No merge or Production action is authorized.
