@@ -112,3 +112,34 @@ UNCHANGED: PR #143 remains OPEN / DRAFT / UNMERGED.
 IN PROGRESS: measured-provider-latency review repair, formal physical-device acceptance, final acceptance register and certification.
 
 SHIP the identity repair and its evidence. FREEZE accepted architecture and protected boundaries. PROVE the remaining Functional v1 criteria. EXPAND is not authorized.
+
+
+## Physical-device acceptance evidence and new review finding — 2026-12-14
+
+### Phone acceptance evidence (partial pass)
+
+Operator supplied a screenshot from the physical Android phone showing the ARG Operator Companion Preview.
+
+Observed in the screenshot:
+- Operator Companion page rendered in the mobile browser.
+- Operator service displayed: "Operator service ready. Enter the dedicated operator access key."
+- Operator access key field was populated and masked; no credential value is recorded.
+- Quick ARG connection check completed and displayed: "Retrieved 11 TCS records."
+- Inspect saved evidence completed for correlation ID `048c849a-1057-4620-9e6d-14b514fe5bb9` and displayed execution ID `99cc3df60c06d73b77aa937c529337c7`, task ID `arg-bootstrap-27208dd8-7473-4912-89c2-eb04039da3b5`, principal `argos-companion-operator-phone-acceptance-2026-11-10`, Governor decision `21cfa8aa-9ac7-4f71-9d38-deb70603ca25`, and terminal state `COMPLETED`.
+- The screenshot shows the separate Operator status panel as "Not connected" despite successful service readiness and TCS retrieval. Treat this as an unresolved status-indicator/acceptance discrepancy until its semantics are confirmed. Do not infer that evidence retrieval failed; it visibly succeeded.
+
+Disposition: physical-device UI and read-only evidence retrieval are DEMONSTRATED. Full physical-device acceptance is PARTIAL / NOT YET CLOSED because the status indicator discrepancy and remaining acceptance criteria require reconciliation. Screenshot is retained in the December 14 conversation evidence; no access key is recorded.
+
+### New independent review finding on exact PR #143 head
+
+Codex completed its review of `ec8a5d6f3d3e0c1e3323612b96cb7a1969dd0f23` and reported a new P2 in `api/conversation.js` around line 182: the 52-second abort timer signals cancellation but does not necessarily interrupt awaited PostgreSQL TCS or Knowledge Vault operations. The storage adapters configure connection timeouts but no query/statement timeout. A stalled storage await could therefore outlive the Companion lifecycle budget and be terminated by the platform before durable finalization.
+
+Disposition: OPEN P2; not repaired or proven resolved. Must bound/cancel storage operations within the request budget, add regression coverage for a stalled storage operation, pass exact-head CI, and obtain independent re-review. Do not treat the measured-provider-latency P2 repair as closing this separate finding.
+
+### Updated certification gate
+
+- Canonical execution identity: RUNTIME-PROVEN on the December 14 authenticated Preview execution.
+- Measured provider latency: repair IMPLEMENTED; independent Codex review on exact head completed, but review has an additional unresolved P2 (storage await deadline).
+- Physical device: mobile rendering and read-only retrieval demonstrated; formal acceptance remains PARTIAL due to the "Not connected" status discrepancy and any remaining acceptance checklist items.
+- PR #143: OPEN / DRAFT / UNMERGED; current reviewed head at time of this addendum: `ec8a5d6f3d3e0c1e3323612b96cb7a1969dd0f23`.
+- No merge, Production change, paid call, spending, or architecture expansion authorized.
