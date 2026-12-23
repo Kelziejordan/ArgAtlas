@@ -59,7 +59,17 @@ Every engineering briefing must answer, without boilerplate:
 5. What is blocked or deferred, and what condition releases it?
 6. What is the next concrete action?
 
-Do not repeatedly restate generic freeze boundaries unless a proposed action approaches one. State only the boundary relevant to the next action.
+Do not repeatedly restate generic freeze boundaries unless a proposed action approaches them. State only the boundary relevant to the next action.
+
+## Captured decision — ARG-owned execution gateway
+
+- **Reference:** [ADR-0002 — ARG-Owned Execution Gateway via Reused Platform](./decisions/ADR-0002-ARG-OWNED-EXECUTION-GATEWAY-2026-12-23.md)
+- **Captured:** 2026-12-23
+- **Disposition:** DIRECTION ACCEPTED; IMPLEMENTATION DEFERRED.
+- **Decision:** ARG will own its execution control plane and governance boundary, while preferring to adopt and adapt an established self-hostable execution platform instead of building the underlying gateway from scratch.
+- **Candidate platforms:** OpenHands, Windmill, Dagu, and Hatchet are initial research candidates only; none is selected.
+- **Re-entry condition:** Complete ARG Functional v1 certification, then perform a bounded platform comparison and proof of concept. Earlier reprioritization requires explicit owner direction.
+- **Protected boundary:** No change to PR #143/F1–F10, ArgCore 008, production, credentials, or spending is authorized by this capture.
 
 ## Current operating anchors
 
